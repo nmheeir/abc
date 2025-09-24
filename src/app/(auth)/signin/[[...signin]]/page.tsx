@@ -4,8 +4,8 @@ import { redirect } from 'next/navigation';
 import { SigninForm } from '../../_components/signin-form';
 
 export const metadata: Metadata = {
-  title: 'Sign In',
-  description: 'Sign in to your account',
+  title: 'Đăng nhập',
+  description: 'Đăng nhập vào tài khoản của bạn',
 };
 
 export default async function SignInPage() {

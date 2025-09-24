@@ -12,7 +12,8 @@ import {
 } from '@/components/ui/dialog';
 import { DropdownMenuItem } from '@/components/ui/dropdown-menu';
 import { useIsMobile } from '@/hooks/use-mobile';
-import { formatCurrency, formatDate, orderStatusColor } from '../../../_components/utils';
+import { formatCurrency, formatDate } from "@/libs/utils";
+import { orderStatusColor } from "@/libs/enum-colors";
 
 type RefundDetailsDialogProps = {
   refund: Refund;

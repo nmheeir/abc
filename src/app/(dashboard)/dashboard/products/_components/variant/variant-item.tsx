@@ -3,6 +3,8 @@ import Image from 'next/image';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { VariantActionButton } from './variant-action-button';
+import { formatCurrency, formatPrice } from "@/libs/utils";
+import { productStatusColor } from "@/libs/enum-colors";
 
 type VariantItemProps = {
   variant: ProductVariant;
@@ -26,7 +28,7 @@ export function VariantItem({ variant }: VariantItemProps) {
 
           <div className="mt-1 flex gap-2">
             {/* Badge status */}
-            <Badge variant="secondary" className="bg-yellow-100 text-yellow-700">
+            <Badge variant="secondary" className={productStatusColor[variant.product.status]}>
               {variant.product.status}
             </Badge>
             {/* Stock status */}
@@ -63,15 +65,15 @@ export function VariantItem({ variant }: VariantItemProps) {
         <div className="flex flex-col gap-3">
           <div className="flex justify-between">
             <span className="text-sm text-muted-foreground">Cost price:</span>
-            <span className="font-semibold">{variant.cost_price ?? '0'}</span>
+            <span className="font-semibold">{formatCurrency(variant.cost_price ?? '0')}</span>
           </div>
           <div className="flex justify-between">
             <span className="text-sm text-muted-foreground">Price:</span>
-            <span className="font-semibold">{variant.price}</span>
+            <span className="font-semibold">{formatCurrency(variant.price ?? '0')}</span>
           </div>
           <div className="flex justify-between">
             <span className="text-sm text-muted-foreground">Discount:</span>
-            <span className="font-semibold">{variant.discount}</span>
+            <span className="font-semibold">{variant.discount} %</span>
           </div>
         </div>
       </CardContent>

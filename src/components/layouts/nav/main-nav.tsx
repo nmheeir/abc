@@ -9,7 +9,7 @@ import { HomeNavItem } from './home-nav-item';
 
 export function MainNav() {
   return (
-    <div className="hidden gap-6 lg:flex">
+    <div className="hidden gap-6 lg:flex px-4">
       {/* Logo */}
       <WebLogo />
 

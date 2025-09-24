@@ -17,6 +17,7 @@ import { useReportByUser } from '@/api/reports/admin/use-report-by-user';
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Skeleton } from '@/components/ui/skeleton';
+import { formatCurrency } from "@/libs/utils";
 
 type ChartItem = {
   name: string;
@@ -69,9 +70,7 @@ function ReportSalesByCustomerChartView({ data, isLoading, error }: Props) {
         {isLoading && <Skeleton className="h-full w-full" />}
         {error && (
           <Alert>
-            <AlertDescription>
-              Lỗi khi tải báo cáo theo khách hàng
-            </AlertDescription>
+            <AlertDescription>Lỗi khi tải báo cáo theo khách hàng</AlertDescription>
           </Alert>
         )}
         {!isLoading && !error && data.length === 0 && (
@@ -83,15 +82,56 @@ function ReportSalesByCustomerChartView({ data, isLoading, error }: Props) {
           <ResponsiveContainer>
             <ComposedChart data={data} layout="vertical">
               <CartesianGrid strokeDasharray="3 3" />
-              <XAxis type="number" />
+              <XAxis
+                type="number"
+                tickFormatter={(value) => formatCurrency(value)}
+              />
               <YAxis dataKey="name" type="category" width={200} />
-              <Tooltip />
+              <Tooltip
+                cursor={{ fill: 'transparent' }}
+                content={({ active, payload, label }) => {
+                  if (!active || !payload) return null;
+
+                  return (
+                    <div className="rounded-lg border bg-white px-4 py-3 text-sm shadow-lg dark:border-gray-700 dark:bg-gray-800 dark:text-gray-100">
+                      <p className="mb-2 font-semibold text-gray-800 dark:text-gray-100">
+                        {label}
+                      </p>
+                      <div className="space-y-2">
+                        {payload.map((entry, index) => (
+                          <div
+                            key={`item-${index}`}
+                            className="flex justify-between gap-4 text-sm"
+                          >
+                            <span className="text-gray-600 dark:text-gray-300">
+                              {entry.name}:
+                            </span>
+                            <span className="font-medium text-gray-900 dark:text-white">
+                              {entry.name === 'Doanh thu' ||
+                              entry.name === 'Giá trị TB/đơn'
+                                ? formatCurrency(entry.value as number)
+                                : (entry.value as number).toLocaleString('vi-VN')}
+                            </span>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  );
+                }}
+              />
               <Legend />
-              {/* Bar cho Revenue */}
-              <Bar dataKey="revenue" fill="#82ca9d" name="Doanh thu" barSize={20} />
-              {/* Bar cho Orders */}
-              <Bar dataKey="orders" fill="#8884d8" name="Số đơn hàng" barSize={20} />
-              {/* Line cho Giá trị trung bình */}
+              <Bar
+                dataKey="revenue"
+                fill="#82ca9d"
+                name="Doanh thu"
+                barSize={20}
+              />
+              <Bar
+                dataKey="orders"
+                fill="#8884d8"
+                name="Số đơn hàng"
+                barSize={20}
+              />
               <Line
                 type="monotone"
                 dataKey="avgOrderValue"

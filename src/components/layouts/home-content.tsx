@@ -18,34 +18,6 @@ type Product = {
   brand: string;
 };
 
-const featuredProducts: Product[] = [
-  { id: 1, name: 'PlayStation 5', price: 499.99, image: '/images/ps5.jpg', category: 'Console', brand: 'Sony' },
-  { id: 2, name: 'Nintendo Switch OLED', price: 349.99, image: '/images/switch.jpg', category: 'Console', brand: 'Nintendo' },
-  { id: 3, name: 'Razer DeathAdder V3', price: 69.99, image: '/images/mouse.jpg', category: 'Accessories', brand: 'Razer' },
-];
-
-const productsByCategory: { [key: string]: Product[] } = {
-  Console: [
-    { id: 1, name: 'PlayStation 5', price: 499.99, image: '/images/ps5.jpg', category: 'Console', brand: 'Sony' },
-    { id: 2, name: 'Xbox Series X', price: 499.99, image: '/images/xbox.jpg', category: 'Console', brand: 'Microsoft' },
-  ],
-  Accessories: [
-    { id: 3, name: 'Razer DeathAdder V3', price: 69.99, image: '/images/mouse.jpg', category: 'Accessories', brand: 'Razer' },
-    { id: 4, name: 'SteelSeries Arctis 7', price: 149.99, image: '/images/headset.jpg', category: 'Accessories', brand: 'SteelSeries' },
-  ],
-};
-
-const productsByBrand: { [key: string]: Product[] } = {
-  Sony: [
-    { id: 1, name: 'PlayStation 5', price: 499.99, image: '/images/ps5.jpg', category: 'Console', brand: 'Sony' },
-    { id: 5, name: 'DualSense Controller', price: 69.99, image: '/images/controller.jpg', category: 'Accessories', brand: 'Sony' },
-  ],
-  Razer: [
-    { id: 3, name: 'Razer DeathAdder V3', price: 69.99, image: '/images/mouse.jpg', category: 'Accessories', brand: 'Razer' },
-    { id: 6, name: 'Razer BlackWidow V4', price: 169.99, image: '/images/keyboard.jpg', category: 'Accessories', brand: 'Razer' },
-  ],
-};
-
 export function HomeContent() {
   return (
     <main className="min-h-screen text-gray-900">
@@ -72,7 +44,7 @@ function FeatureProductSection() {
   if (isLoading) {
     return (
       <section className="space-y-6 px-4 py-8 sm:px-6 lg:px-8">
-        <Title title="Feature Product" description="" />
+        <Title title="Sản phẩm nổi bật" description="" />
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {Array.from({ length: 3 }).map((_, i) => (
             <ProductCardSkeleton key={i} />
@@ -85,7 +57,7 @@ function FeatureProductSection() {
   if (error) {
     return (
       <section className="space-y-6 px-4 py-8 sm:px-6 lg:px-8">
-        <Title title="Feature Product" description="" />
+        <Title title="Sản phẩm nổi bật" description="" />
         <ErrorCard
           title={error.name}
           description={error.message}
@@ -98,7 +70,7 @@ function FeatureProductSection() {
 
   return (
     <section className="space-y-6 px-4 py-8 sm:px-6 lg:px-8">
-      <Title title="Feature Product" description="" href="search" />
+      <Title title="Sản phẩm nổi bật" description="" href="search" />
       <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {featuredProducts.map(product => (
           <ProductCard
@@ -114,12 +86,12 @@ function FeatureProductSection() {
 function CategoryProductSection() {
   const categories = [
     {
-      slug: 'kids',
-      title: 'Kids',
+      slug: 'my_chi_game',
+      title: 'Máy chơi game',
     },
     {
-      slug: 'luxurious_hat',
-      title: 'Luxurious Hat',
+      slug: 'th_game_digital',
+      title: 'Thẻ game digital',
     },
   ];
 
@@ -148,7 +120,7 @@ function CategoryProductSection() {
   if (cat1Loading || cat2Loading) {
     return (
       <section className="space-y-6 px-4 py-8 sm:px-6 lg:px-8">
-        <Title title="Shop by Category" description="" />
+        <Title title="Mua sắm theo danh mục" description="" />
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {Array.from({ length: 3 }).map((_, i) => (
             <ProductCardSkeleton key={i} />
@@ -161,7 +133,7 @@ function CategoryProductSection() {
   if (cat1Error || cat2Error) {
     return (
       <section className="space-y-6 px-4 py-8 sm:px-6 lg:px-8">
-        <Title title="Shop by Category" description="" />
+        <Title title="Mua sắm theo danh mục" description="" />
         <ErrorCard
           title="Error loading products"
           description={cat1Error?.message || cat2Error?.message}
@@ -176,7 +148,7 @@ function CategoryProductSection() {
   if (cat1Products.length === 0 && cat2Products.length === 0) {
     return (
       <section className="space-y-6 px-4 py-8 sm:px-6 lg:px-8">
-        <Title title="Shop by Category" description="" />
+        <Title title="Mua sắm theo danh mục" description="" />
         <AlertCard
           title="No products found"
           description="Try adjusting your filters or check back later."
@@ -188,7 +160,7 @@ function CategoryProductSection() {
 
   return (
     <section className="space-y-6 px-4 py-8 sm:px-6 lg:px-8">
-      <Title title="Shop by Category" description="" href="/search" />
+      <Title title="Mua sắm theo danh mục" description="" href="/search" />
 
       {/* Category 1 */}
       {cat1Products.length > 0 && (
@@ -222,12 +194,12 @@ function CategoryProductSection() {
 function BrandProductSection() {
   const brands = [
     {
-      slug: 'nicolas_christiansen_and_mitchell',
-      title: 'Nicolas Christiansen and Mitchell',
+      slug: 'steam',
+      title: 'Steam',
     },
     {
-      slug: 'miller_altenwerth_and_abernathy',
-      title: 'Miller Altenwerth and Abernathy',
+      slug: 'ea',
+      title: 'EA',
     },
   ];
 
@@ -257,7 +229,7 @@ function BrandProductSection() {
   if (brand1Loading || brand2Loading) {
     return (
       <section className="space-y-6 px-4 py-8 sm:px-6 lg:px-8">
-        <Title title="Shop by Brand" description="" />
+        <Title title="Mua sắm theo thương hiệu" description="" />
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {Array.from({ length: 3 }).map((_, i) => (
             <ProductCardSkeleton key={i} />
@@ -271,7 +243,7 @@ function BrandProductSection() {
   if (brand1Error || brand2Error) {
     return (
       <section className="space-y-6 px-4 py-8 sm:px-6 lg:px-8">
-        <Title title="Shop by Brand" description="" />
+        <Title title="Mua sắm theo thương hiệu" description="" />
         <ErrorCard
           title="Error loading products"
           description={brand1Error?.message || brand2Error?.message}
@@ -287,7 +259,7 @@ function BrandProductSection() {
   if (brand1Products.length === 0 && brand2Products.length === 0) {
     return (
       <section className="space-y-6 px-4 py-8 sm:px-6 lg:px-8">
-        <Title title="Shop by Brand" description="" />
+        <Title title="Mua sắm theo thương hiệu" description="" />
         <AlertCard
           title="No products found"
           description="Try adjusting your filters or check back later."
@@ -300,7 +272,7 @@ function BrandProductSection() {
   // Success state
   return (
     <section className="space-y-6 px-4 py-8 sm:px-6 lg:px-8">
-      <Title title="Shop by Brand" description="" />
+      <Title title="Mua sắm theo thương hiệu" description="" />
 
       {/* Brand 1 */}
       {brand1Products.length > 0 && (

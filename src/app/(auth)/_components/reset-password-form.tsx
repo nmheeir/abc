@@ -80,7 +80,7 @@ export function ResetPasswordForm() {
               aria-hidden="true"
             />
           )}
-          Continue
+          Tiếp tục
           <span className="sr-only">
             Continue to reset password verification
           </span>

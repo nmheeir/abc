@@ -64,7 +64,7 @@ export function NewCategoryButton() {
           setOpen(true);
         }}
       >
-        Create new category
+        Tạo danh mục mới
         <Icons.plus />
       </Button>
 

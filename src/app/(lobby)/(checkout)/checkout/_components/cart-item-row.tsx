@@ -3,7 +3,7 @@ import Image from 'next/image';
 import React, { useState } from 'react';
 import { Icons } from '@/components/icons';
 import { Button } from '@/components/ui/button';
-import { formatPrice } from '@/libs/utils';
+import { formatCurrency, formatPrice } from '@/libs/utils';
 
 export function CartItemRow({
   item,
@@ -77,17 +77,10 @@ export function CartItemRow({
         </div>
       </td>
 
-      {/* Size, Color giữ nguyên placeholder */}
-      <td className="px-4 py-4 align-top">
-        <div className="text-sm text-muted-foreground">—</div>
-      </td>
-      <td className="px-4 py-4 align-top">
-        <div className="text-sm text-muted-foreground">—</div>
-      </td>
 
       {/* Giá */}
       <td className="px-4 py-4 text-right align-top">
-        <div className="text-sm">{formatPrice(item.price)}</div>
+        <div className="text-sm">{formatCurrency(item.price)}</div>
       </td>
 
       {/* Số lượng */}
@@ -147,7 +140,7 @@ export function CartItemRow({
       {/* Tổng */}
       <td className="px-4 py-4 text-right align-top">
         <div className="font-medium">
-          {formatPrice(Number(item.price) * localQty)}
+          {formatCurrency(Number(item.price) * localQty)}
         </div>
       </td>
 

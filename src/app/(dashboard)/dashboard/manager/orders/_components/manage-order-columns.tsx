@@ -2,8 +2,9 @@ import type { ColumnDef } from '@tanstack/react-table';
 import type { Order } from '@/api/schemas/order/order.schema';
 import { Badge } from '@/components/ui/badge';
 import { Checkbox } from '@/components/ui/checkbox';
-import { formatCurrency, formatDate, orderStatusColor, paymentMethodColor } from '../../../orders/_components/utils';
 import ManagerOrderRowAction from './manage-order-row-actions';
+import { orderStatusColor, paymentMethodColor } from "@/libs/enum-colors";
+import { formatCurrency, formatDate } from "@/libs/utils";
 
 export const managerOrderColumns: ColumnDef<Order>[] = [
   // Checkbox select

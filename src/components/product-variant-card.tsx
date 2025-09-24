@@ -4,6 +4,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
+import { formatCurrency } from "@/libs/utils";
 
 type ProductVariant = z.infer<typeof productVariantSchema>;
 
@@ -59,18 +60,17 @@ export function ProductVariantCard({ variant }: ProductVariantCardProps) {
                 <div className="flex flex-col">
                   <span className="text-red-600 dark:text-red-400">
                     $
-                    {finalPrice.toFixed(2)}
+                    {formatCurrency(finalPrice)}
                   </span>
                   <span className="text-sm text-gray-500 line-through dark:text-gray-400">
                     $
-                    {price.toFixed(2)}
+                    {formatCurrency(price)}
                   </span>
                 </div>
               )
             : (
                 <span>
-                  $
-                  {price.toFixed(2)}
+                  {formatCurrency(price)}
                 </span>
               )}
         </div>
@@ -83,7 +83,7 @@ export function ProductVariantCard({ variant }: ProductVariantCardProps) {
             className="w-full border-gray-300 text-gray-700 hover:bg-gray-100
                    dark:border-gray-600 dark:text-gray-200 dark:hover:bg-gray-800"
           >
-            View Details
+            Xem chi tiết
           </Button>
         </Link>
       </CardFooter>

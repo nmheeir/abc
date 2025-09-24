@@ -32,7 +32,7 @@ export default function MoreProductSection() {
           'px-4 lg:px-8',
         )}
       >
-        Similar product
+        Sản phẩm tương tự
       </h2>
 
       <ScrollArea orientation="horizontal" className="pb-3.5">

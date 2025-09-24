@@ -410,7 +410,6 @@ export default function ProductDetailSection({ slug }: ProductDetailProps) {
           className="md:hidden"
           title={variant.variant_name}
           price={variant.price}
-          currency="$"
         />
         <ProductDetailImages images={variant.images} />
         <div className="space-y-4 md:col-span-6 md:col-start-8 md:mt-0">

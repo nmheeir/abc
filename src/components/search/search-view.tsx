@@ -13,19 +13,19 @@ type SearchViewProps = {
 export default function SearchView({ query }: SearchViewProps) {
   return (
     <div>
-      {/* Mobile filter drawer */}
+      {/* Bộ lọc trên mobile */}
       <main className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Breadcrumb */}
+        {/* Đường dẫn (Breadcrumb) */}
         <div className="mt-4">
           <Breadcrumbs items={makeBreadcrumbs(query)} />
         </div>
         <div className="flex items-center justify-between border-b border-gray-200 pt-6 pb-6">
-          {/* Base on url */}
+          {/* Dựa trên url */}
           <h1 className="text-4xl font-bold tracking-tight text-gray-900 dark:text-gray-100">
             {query
               ? (
                   <>
-                    Search results for
+                    Kết quả tìm kiếm cho
                     {' '}
                     <span className="text-blue-600 dark:text-blue-400">
                       "
@@ -35,7 +35,7 @@ export default function SearchView({ query }: SearchViewProps) {
                   </>
                 )
               : (
-                  'All Products'
+                  'Tất cả sản phẩm'
                 )}
           </h1>
 
@@ -44,13 +44,13 @@ export default function SearchView({ query }: SearchViewProps) {
 
         <section aria-labelledby="products-heading" className="pt-6 pb-24">
           <h2 id="products-heading" className="sr-only">
-            Products
+            Sản phẩm
           </h2>
           <div className="grid grid-cols-1 gap-x-8 gap-y-10 lg:grid-cols-4">
-            {/* filter */}
+            {/* Bộ lọc */}
             <FacetsDesktop className="hidden lg:block" />
 
-            {/* Product grid */}
+            {/* Lưới sản phẩm */}
             <ProductListingPage query={query} />
           </div>
         </section>

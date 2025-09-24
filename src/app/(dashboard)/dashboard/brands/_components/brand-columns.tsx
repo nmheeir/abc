@@ -47,7 +47,10 @@ export const brandColumns: ColumnDef<Brand>[] = [
     header: () => <div className="w-full  text-center">Slug</div>,
     cell: ({ row }) => (
       <div className="flex justify-center ">
-        <Badge variant="outline" className="px-1.5 text-muted-foreground">
+        <Badge
+          variant="outline"
+          className="px-1.5 py-1 bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200"
+        >
           {row.original.slug}
         </Badge>
       </div>

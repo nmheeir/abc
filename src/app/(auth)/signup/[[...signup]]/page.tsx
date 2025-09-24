@@ -4,8 +4,8 @@ import { redirect } from 'next/navigation';
 import SignUpForm from '../../_components/signup-form';
 
 export const metadata: Metadata = {
-  title: 'Sign Up',
-  description: 'Sign up to your account',
+  title: 'Đăng ký',
+  description: 'Đăng ký tài khoản mới',
 };
 
 export default async function SignupPage() {

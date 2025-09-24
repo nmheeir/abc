@@ -48,36 +48,36 @@ export function RowActionDelete({ item }: { item: Brand }) {
           setOpen(true);
         }}
       >
-        Delete
+        Xóa
       </DropdownMenuItem>
 
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Are you sure?</DialogTitle>
+            <DialogTitle>Bạn có chắc chắn?</DialogTitle>
             <DialogDescription>
-              This action cannot be undone. The product variant
+              Hành động này không thể hoàn tác. Danh mục
               {' '}
               <span className="font-semibold">{item.name}</span>
               {' '}
-              will be
-              permanently deleted.
+              sẽ bị xóa vĩnh viễn.
             </DialogDescription>
           </DialogHeader>
           <DialogFooter>
             <Button variant="outline" onClick={() => setOpen(false)}>
-              Cancel
+              Hủy
             </Button>
             <Button
               variant="destructive"
               onClick={handleDelete}
               disabled={deleteMutation.isPending}
             >
-              {deleteMutation.isPending ? 'Deleting...' : 'Confirm'}
+              {deleteMutation.isPending ? 'Đang xóa...' : 'Xác nhận'}
             </Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>
+
     </>
   );
 }

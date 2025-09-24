@@ -21,7 +21,7 @@ export function BrandsNavItem() {
   if (isLoading) {
     return (
       <NavigationMenuItem>
-        <NavigationMenuTrigger className="h-auto capitalize">Brands</NavigationMenuTrigger>
+        <NavigationMenuTrigger className="h-auto capitalize">Thương hiệu</NavigationMenuTrigger>
         <NavigationMenuContent>
           <ul className="grid w-[400px] gap-3 p-4 md:w-[500px] md:grid-cols-2 lg:w-[600px]">
             {Array.from({ length: 4 }).map((_, i) => (
@@ -39,7 +39,7 @@ export function BrandsNavItem() {
   if (error) {
     return (
       <NavigationMenuItem>
-        <NavigationMenuTrigger className="h-auto capitalize">Brands</NavigationMenuTrigger>
+        <NavigationMenuTrigger className="h-auto capitalize">Thương hiệu</NavigationMenuTrigger>
         <NavigationMenuContent>
           <div className="p-4 text-sm text-red-500">Error loading brands</div>
         </NavigationMenuContent>
@@ -51,7 +51,7 @@ export function BrandsNavItem() {
 
   return (
     <NavigationMenuItem>
-      <NavigationMenuTrigger className="h-auto capitalize">Brands</NavigationMenuTrigger>
+      <NavigationMenuTrigger className="h-auto capitalize">Thương hiệu</NavigationMenuTrigger>
       <NavigationMenuContent>
         <ul className="grid w-[400px] gap-3 p-4 md:w-[500px] md:grid-cols-2 lg:w-[600px]">
           {brands.map((brand: any) => (

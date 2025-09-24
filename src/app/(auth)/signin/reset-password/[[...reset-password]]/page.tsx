@@ -12,9 +12,9 @@ export default function ResetPasswordPage() {
     <div className="max-w-lg">
       <Card>
         <CardHeader className="space-y-1">
-          <CardTitle className="text-2xl">Reset password</CardTitle>
+          <CardTitle className="text-2xl">Quên mật khẩu</CardTitle>
           <CardDescription>
-            Enter your email address and we will send you a verification code
+            Nhập email của bạn và chúng tôi sẽ gửi mã xác thực
           </CardDescription>
         </CardHeader>
         <CardContent>

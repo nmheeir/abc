@@ -86,8 +86,8 @@ export default function CartTable({ className }: CartTableProps) {
         className="relative mr-auto w-full p-4"
       >
         <TabsList className="grid grid-cols-2">
-          <TabsTrigger value="physical">Physical</TabsTrigger>
-          <TabsTrigger value="digital">Digital</TabsTrigger>
+          <TabsTrigger value="physical">Sản phẩm vật lý</TabsTrigger>
+          <TabsTrigger value="digital">Sản phẩm số</TabsTrigger>
         </TabsList>
         <TabsContent value="physical">
           <div className="hidden md:block">

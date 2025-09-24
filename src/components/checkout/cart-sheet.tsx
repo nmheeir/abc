@@ -20,7 +20,7 @@ import {
 import { Skeleton } from '@/components/ui/skeleton';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useIsMobile } from '@/hooks/use-mobile';
-import { cn, formatPrice } from '@/libs/utils';
+import { cn, formatCurrency, formatPrice } from '@/libs/utils';
 import { Card, CardContent } from '../ui/card';
 
 export function CartSheet() {
@@ -102,7 +102,7 @@ export function CartSheet() {
       <SheetContent className="flex w-full flex-col sm:max-w-lg">
         <SheetHeader className="pr-6">
           <SheetTitle>
-            Cart
+            Giỏ hàng
             {' '}
             {itemCount > 0 ? `(${itemCount})` : ''}
           </SheetTitle>
@@ -113,8 +113,8 @@ export function CartSheet() {
               <>
                 <Tabs defaultValue="digital" className="flex flex-1 flex-col">
                   <TabsList className="grid w-full grid-cols-2 px-4">
-                    <TabsTrigger value="digital">Digital</TabsTrigger>
-                    <TabsTrigger value="physical">Physical</TabsTrigger>
+                    <TabsTrigger value="digital">Sản phẩm số</TabsTrigger>
+                    <TabsTrigger value="physical">Sản phẩm vật lý</TabsTrigger>
                   </TabsList>
                   <TabsContent
                     value="digital"
@@ -153,25 +153,11 @@ export function CartSheet() {
                   <SheetFooter>
                     <Card className="rounded-xl border-none bg-background shadow-none">
                       <CardContent className="space-y-3 text-sm">
-                        {/* Shipping */}
-                        <div className="flex justify-between text-muted-foreground">
-                          <span>Shipping</span>
-                          <span>Free</span>
-                        </div>
-
-                        {/* Taxes */}
-                        <div className="flex justify-between text-muted-foreground">
-                          <span>Taxes</span>
-                          <span>Calculated at checkout</span>
-                        </div>
-
-                        {/* Divider */}
                         <Separator />
-
                         {/* Total */}
                         <div className="flex justify-between text-base font-semibold">
-                          <span>Total</span>
-                          <span>{formatPrice(cartTotal.toFixed(2))}</span>
+                          <span>Tổng cộng</span>
+                          <span>{formatCurrency(cartTotal)}</span>
                         </div>
                       </CardContent>
                     </Card>
@@ -186,7 +172,7 @@ export function CartSheet() {
                           }),
                         )}
                       >
-                        Go to checkout
+                        Tiến hành thanh toán
                       </Link>
                     </SheetTrigger>
                   </SheetFooter>
@@ -200,7 +186,7 @@ export function CartSheet() {
                   aria-hidden="true"
                 />
                 <div className="text-xl font-medium text-muted-foreground">
-                  Your cart is empty
+                  Giỏ hàng của bạn đang trống
                 </div>
                 <SheetTrigger asChild>
                   <Link
@@ -214,7 +200,7 @@ export function CartSheet() {
                       }),
                     )}
                   >
-                    Add items to your cart
+                    Thêm sản phẩm vào giỏ hàng
                   </Link>
                 </SheetTrigger>
               </div>

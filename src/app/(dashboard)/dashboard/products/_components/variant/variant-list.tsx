@@ -337,22 +337,22 @@ export function VariantList({ productId }: VariantListProps) {
       </div>
 
       {/* Results Section */}
-      <div className="">
+      <div className="px-4 pb-8">
         {filteredVariants.length > 0
           ? (
-              <div className="mx-auto grid grid-cols-1 gap-x-6 gap-y-8 p-4 sm:grid-cols-2">
+              <div className="mx-auto grid grid-cols-1 gap-x-6 gap-y-8 sm:grid-cols-2">
                 {filteredVariants.map(variant => (
                   <VariantItem key={variant.id} variant={variant} />
                 ))}
               </div>
             )
           : (
-              <div className="rounded-lg bg-gray-50 py-12 text-center">
-                <Search className="mx-auto mb-4 h-12 w-12 text-gray-400" />
-                <h3 className="mb-2 text-lg font-medium text-gray-900">
+              <div className="rounded-lg bg-gray-50 py-12 text-center dark:bg-gray-900">
+                <Search className="mx-auto mb-4 h-12 w-12 text-gray-400 dark:text-gray-500" />
+                <h3 className="mb-2 text-lg font-medium text-gray-900 dark:text-gray-100">
                   Không tìm thấy variant nào
                 </h3>
-                <p className="mb-4 text-gray-500">
+                <p className="mb-4 text-gray-500 dark:text-gray-400">
                   {searchQuery
                     ? `Không tìm thấy variant nào khớp với "${searchQuery}"`
                     : 'Thử thay đổi bộ lọc để xem thêm kết quả'}
@@ -360,11 +360,12 @@ export function VariantList({ productId }: VariantListProps) {
                 <Button
                   variant="outline"
                   onClick={clearAllFilters}
-                  className="inline-flex items-center rounded-md border border-transparent bg-blue-100 px-4 py-2 text-sm font-medium text-blue-600 transition-colors hover:bg-blue-200"
+                  className="inline-flex items-center rounded-md border border-gray-300 bg-gray-100 px-4 py-2 text-sm font-medium text-gray-800 transition-colors hover:bg-gray-200 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-200 dark:hover:bg-gray-700"
                 >
                   Xóa tất cả bộ lọc
                 </Button>
               </div>
+
             )}
       </div>
     </div>

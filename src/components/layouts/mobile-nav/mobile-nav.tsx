@@ -32,7 +32,7 @@ export function MobileNav() {
         <Button
           variant="ghost"
           size="icon"
-          className="size-5 hover:bg-transparent focus-visible:bg-transparent focus-visible:ring-0 focus-visible:ring-offset-0 lg:hidden"
+          className="mx-4 size-5 hover:bg-transparent focus-visible:bg-transparent focus-visible:ring-0 focus-visible:ring-offset-0 lg:hidden"
         >
           <MenuIcon aria-hidden="true" />
           <span className="sr-only">Toggle Menu</span>

@@ -6,14 +6,14 @@ import { ModeToggle } from './mode-toggle';
 export function SiteFooter() {
   const linkSections = [
     {
-      title: 'WEBSITE?',
+      title: 'WEBSITE',
       links: [
-        { text: 'Home', path: '/' },
-        { text: 'Privacy Policy', path: '/' },
+        { text: 'Trang chủ', path: '/' },
+        { text: 'Chính sách bảo mật', path: '/' },
       ],
     },
     {
-      title: 'CONTACT',
+      title: 'LIÊN HỆ',
       links: [
         { text: '+1-212-456-7890', path: '/' },
         { text: 'gch-console-shop@mail.com', path: '/' },
@@ -38,13 +38,13 @@ export function SiteFooter() {
           <div>
             <WebLogo />
             <p className="mt-6 max-w-[410px] text-sm text-slate-600 dark:text-zinc-400">
-              Welcome to
+              Chào mừng bạn đến với
               {' '}
               <span className="font-semibold">GCH Console Shop</span>
-              ,
-              a trusted system for gaming devices and accessories. From the latest consoles
-              to essential gea`r and peripherals, we provide everything you need to enhance
-              your gaming experience — all in one place.
+              , hệ thống đáng tin cậy cho thiết bị chơi game và phụ kiện.
+              Từ những máy console mới nhất cho đến các thiết bị và linh kiện cần thiết,
+              chúng tôi cung cấp mọi thứ bạn cần để nâng cao trải nghiệm chơi game —
+              tất cả trong một nơi.
             </p>
 
             <div className="mt-5 flex items-center gap-3">
@@ -90,11 +90,10 @@ export function SiteFooter() {
         </div>
         <div className="flex items-center justify-between py-4">
           <p className="text-sm text-slate-500 dark:text-zinc-600">
-            Copyright 2025 © gocart All Right Reserved.
+            Bản quyền 2025 © gocart. Đã đăng ký bản quyền.
           </p>
           <ModeToggle />
         </div>
-
       </div>
     </footer>
   );

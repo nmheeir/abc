@@ -44,7 +44,7 @@ export default function SignUpForm({ className, ...props }: React.ComponentProps
       if (result.statusCode !== 201) {
         setError('root', {
           type: 'manual',
-          message: result.message || 'Signup failed',
+          message: result.message || 'Đăng ký thất bại',
         });
         return;
       }
@@ -57,7 +57,7 @@ export default function SignUpForm({ className, ...props }: React.ComponentProps
     } catch (err: any) {
       setError('root', {
         type: 'manual',
-        message: err?.message || 'Signup failed',
+        message: err?.message || 'Đăng ký thất bại',
       });
     }
   };
@@ -70,9 +70,9 @@ export default function SignUpForm({ className, ...props }: React.ComponentProps
         {...props}
       >
         <div className="flex flex-col items-center gap-2 text-center">
-          <h1 className="text-2xl font-bold">Create an account</h1>
+          <h1 className="text-2xl font-bold">Tạo tài khoản</h1>
           <p className="text-sm text-balance text-muted-foreground">
-            Enter your email below to sign up
+            Nhập email của bạn để đăng ký
           </p>
         </div>
 
@@ -83,7 +83,7 @@ export default function SignUpForm({ className, ...props }: React.ComponentProps
             <Input
               id="email"
               type="email"
-              placeholder="m@example.com"
+              placeholder="m@vidu.com"
               autoComplete="email"
               {...register('email')}
               disabled={isSubmitting}
@@ -93,9 +93,9 @@ export default function SignUpForm({ className, ...props }: React.ComponentProps
             )}
           </div>
 
-          {/* Password */}
+          {/* Mật khẩu */}
           <div className="grid gap-3">
-            <Label htmlFor="password">Password</Label>
+            <Label htmlFor="password">Mật khẩu</Label>
             <Input
               id="password"
               type="password"
@@ -108,7 +108,7 @@ export default function SignUpForm({ className, ...props }: React.ComponentProps
             )}
           </div>
 
-          {/* Submit */}
+          {/* Nút đăng ký */}
           <Button type="submit" className="w-full" disabled={isSubmitting}>
             {isSubmitting && (
               <Icons.loaderCircle
@@ -116,17 +116,17 @@ export default function SignUpForm({ className, ...props }: React.ComponentProps
                 aria-hidden="true"
               />
             )}
-            Sign Up
+            Đăng ký
           </Button>
 
-          {/* OAuth divider */}
+          {/* Ngăn cách OAuth */}
           <div className="relative text-center text-sm after:absolute after:inset-0 after:top-1/2 after:z-0 after:flex after:items-center after:border-t after:border-border">
             <span className="relative z-10 bg-background px-2 text-muted-foreground">
-              Or continue with
+              Hoặc tiếp tục với
             </span>
           </div>
 
-          {/* OAuth button */}
+          {/* Nút OAuth */}
           <SocialSignin />
         </div>
 
@@ -138,10 +138,9 @@ export default function SignUpForm({ className, ...props }: React.ComponentProps
         )}
 
         <div className="text-center text-sm">
-          Already have an account?
-          {' '}
+          Đã có tài khoản?{' '}
           <Link href="/signin" className="underline underline-offset-4">
-            Sign in
+            Đăng nhập
           </Link>
         </div>
       </form>

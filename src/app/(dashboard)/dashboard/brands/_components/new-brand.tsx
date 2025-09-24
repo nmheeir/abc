@@ -56,7 +56,7 @@ export function NewBrandButton() {
           setOpen(true);
         }}
       >
-        Create new brand
+        Tạo thương hiệu mới
         <Icons.plus />
       </Button>
 

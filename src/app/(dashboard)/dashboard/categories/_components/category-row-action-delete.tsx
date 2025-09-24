@@ -48,7 +48,7 @@ export function RowActionDelete({ item }: { item: Category }) {
           setOpen(true);
         }}
       >
-        Delete
+        Xóa
       </DropdownMenuItem>
 
       <Dialog open={open} onOpenChange={setOpen}>

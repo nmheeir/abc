@@ -1,10 +1,11 @@
 import type { Product } from '@/api/schemas/product/product.schema';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ProductType } from '@/api/schemas/product/product.schema';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
+import { productTypeColor } from "@/libs/enum-colors";
+import { formatCurrency } from "@/libs/utils";
 
 type ProductCardProps = {
   product: Product;
@@ -54,15 +55,15 @@ export function ProductCard({ product }: ProductCardProps) {
 
         <div className="mt-2">
           <Badge
-            variant={getProductTypeStyle(product.product_type).variant}
-            className={getProductTypeStyle(product.product_type).className}
+            variant={"outline"}
+            className={productTypeColor[product.product_type] ?? ''}
           >
             {product.product_type}
           </Badge>
         </div>
 
         <p className="mt-2 text-lg font-bold text-gray-900 dark:text-gray-100">
-          {product.price ? `$${product.price.toFixed(2)}` : 'Price not available'}
+          {product.price ? `${formatCurrency(product.price)}` : 'Price not available'}
         </p>
       </CardContent>
 
@@ -73,22 +74,11 @@ export function ProductCard({ product }: ProductCardProps) {
             className="w-full border-gray-300 text-gray-700 hover:bg-gray-100
                    dark:border-gray-600 dark:text-gray-200 dark:hover:bg-gray-800"
           >
-            View Details
+            Xem chi tiết
           </Button>
         </Link>
       </CardFooter>
     </Card>
 
   );
-}
-// Map màu cho từng loại product
-const productTypeStyles: Record<ProductType, { variant?: 'default' | 'secondary' | 'destructive' | 'outline'; className?: string }> = {
-  [ProductType.CARD_PHYSICAL]: { variant: 'secondary', className: 'bg-blue-100 text-blue-800' },
-  [ProductType.CARD_DIGITAL_KEY]: { variant: 'secondary', className: 'bg-green-100 text-green-800' },
-  [ProductType.DEVICE]: { variant: 'secondary', className: 'bg-purple-100 text-purple-800' },
-};
-
-// Hàm tiện dụng
-function getProductTypeStyle(type: ProductType) {
-  return productTypeStyles[type] || { variant: 'secondary' };
 }

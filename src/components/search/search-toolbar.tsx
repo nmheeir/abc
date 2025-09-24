@@ -15,8 +15,8 @@ import { Icons } from '../icons';
 import { Button } from '../ui/button';
 
 const sortOptions = [
-  { name: 'Newest', slug: 'desc', sortBy: 'createAt', order: 'DESC' },
-  { name: 'Oldest', slug: 'asc', sortBy: 'createAt', order: 'ASC' },
+  { name: 'Mới nhất', slug: 'desc', sortBy: 'createAt', order: 'DESC' },
+  { name: 'Cũ nhất', slug: 'asc', sortBy: 'createAt', order: 'ASC' },
 ];
 
 export default function SearchToolbar() {
@@ -42,7 +42,7 @@ export default function SearchToolbar() {
               variant="outline"
               className="dark:border-gray-600 dark:text-gray-200 dark:hover:bg-gray-800"
             >
-              {selectedOption ? selectedOption.name : 'Sort'}
+              {selectedOption ? selectedOption.name : 'Sắp xếp'}
               <Icons.chevronDown className="ml-2 h-4 w-4" />
             </Button>
           </div>
@@ -79,12 +79,11 @@ export default function SearchToolbar() {
         className="-m-2 ml-5 p-2 text-gray-400 hover:text-gray-500 sm:ml-7
                dark:text-gray-400 dark:hover:text-gray-300"
       >
-        <span className="sr-only">View grid</span>
+        <span className="sr-only">Xem dạng lưới</span>
         <Icons.grid2x2 aria-hidden="true" className="size-5" />
       </button>
 
       <FacetsMobile />
     </div>
-
   );
 }

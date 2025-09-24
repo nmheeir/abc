@@ -51,10 +51,17 @@ export default async function middleware(request: NextRequest) {
       let userRole: string | undefined = roleCache.get(cacheKey);
 
       if (!userRole) {
-        const response = await apiClient.get('auth/role', {
-          headers: { Cookie: `access_token=${token}` },
+        const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/auth/role`, {
+          headers: {
+            Cookie: `access_token=${token}`,
+            Accept: "application/json",
+          },
+          cache: "no-store",
         });
-        userRole = response.data.data.role;
+
+        const result = await response.json();
+        userRole = result?.data?.role;
+
         if (userRole) {
           roleCache.set(cacheKey, userRole);
         }

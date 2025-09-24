@@ -22,6 +22,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { Skeleton } from '@/components/ui/skeleton';
+import { formatCurrency } from "@/libs/utils";
 
 const COLORS = ['#82ca9d', '#8884d8', '#ffc658'];
 
@@ -45,7 +46,6 @@ export function ReportSalesByTimeRange() {
       return [];
     }
     return [
-      { name: 'Doanh thu', value: report.totalRevenue },
       { name: 'Đơn hàng', value: report.totalOrders },
       { name: 'Sản phẩm đã bán', value: report.totalProductsSold },
     ];
@@ -171,13 +171,22 @@ export function ReportSalesByTimeRange() {
                   dataKey="value"
                   nameKey="name"
                   outerRadius={150}
-                  label
+                  label={({ name, value }) =>
+                    name === "Doanh thu" ? `${name}: ${formatCurrency(value)}` : `${name}: ${value}`
+                  }
                 >
                   {pieData.map((entry, index) => (
                     <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
                   ))}
                 </Pie>
-                <Tooltip formatter={value => value.toLocaleString('vi-VN')} />
+                <Tooltip
+                  formatter={(value: number, name: string) => {
+                    if (name === "Doanh thu") {
+                      return [formatCurrency(value), name];
+                    }
+                    return [value.toLocaleString("vi-VN"), name];
+                  }}
+                />
                 <Legend />
               </PieChart>
             </ResponsiveContainer>

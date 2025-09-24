@@ -32,7 +32,7 @@ export function Title({
              border-green-600 text-green-600 hover:bg-green-50
              dark:border-green-400 dark:text-green-400 dark:hover:bg-green-950"
           >
-            View more
+            Xem thêm
             <ArrowRight size={14} />
           </Button>
 

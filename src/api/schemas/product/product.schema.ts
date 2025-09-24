@@ -9,6 +9,11 @@ export enum ProductType {
   DEVICE = 'DEVICE',
 }
 
+export enum ProductStatus {
+  INACTIVE = 'INACTIVE',
+  ACTIVE = 'ACTIVE'
+}
+
 export const productSchema = z.object({
   id: z.string(),
   name: z.string(),

@@ -92,10 +92,10 @@ export function EditCategoryForm({ item, onOpenChangeAction }: EditCategoryFormP
           name="name"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Category name</FormLabel>
+              <FormLabel>Tên danh mục</FormLabel>
               <FormControl>
                 <Input
-                  placeholder="category name"
+                  placeholder="Tên danh mục"
                   type=""
                   {...field}
                 />
@@ -110,15 +110,15 @@ export function EditCategoryForm({ item, onOpenChangeAction }: EditCategoryFormP
           name="description"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>category Description</FormLabel>
+              <FormLabel>Mô tả danh mục</FormLabel>
               <FormControl>
                 <Textarea
-                  placeholder="category description"
+                  placeholder="Nhập mô tả danh mục"
                   className="resize-none"
                   {...field}
                 />
               </FormControl>
-              <FormDescription>This is your public display name.</FormDescription>
+              <FormDescription>Thông tin này sẽ hiển thị công khai.</FormDescription>
               <FormMessage />
             </FormItem>
           )}
@@ -129,10 +129,10 @@ export function EditCategoryForm({ item, onOpenChangeAction }: EditCategoryFormP
           name="seo_title"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Seo Title</FormLabel>
+              <FormLabel>Tiêu đề SEO</FormLabel>
               <FormControl>
                 <Input
-                  placeholder="category Seo Title"
+                  placeholder="Nhập tiêu đề SEO cho danh mục"
                   type=""
                   {...field}
                 />
@@ -147,10 +147,10 @@ export function EditCategoryForm({ item, onOpenChangeAction }: EditCategoryFormP
           name="seo_description"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Seo Description</FormLabel>
+              <FormLabel>Mô tả SEO</FormLabel>
               <FormControl>
                 <Textarea
-                  placeholder="category Seo Description"
+                  placeholder="Nhập mô tả SEO cho danh mục"
                   className="resize-none"
                   {...field}
                 />
@@ -165,11 +165,11 @@ export function EditCategoryForm({ item, onOpenChangeAction }: EditCategoryFormP
           name="parent_id"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Choose parent category</FormLabel>
+              <FormLabel>Chọn danh mục cha</FormLabel>
               <Select onValueChange={field.onChange} defaultValue={item.id}>
                 <FormControl>
                   <SelectTrigger>
-                    <SelectValue placeholder="Select a category" />
+                    <SelectValue placeholder="Chọn danh mục" />
                   </SelectTrigger>
                 </FormControl>
                 <SelectContent>
@@ -180,7 +180,7 @@ export function EditCategoryForm({ item, onOpenChangeAction }: EditCategoryFormP
                   ))}
                 </SelectContent>
               </Select>
-              <FormDescription>You can manage email addresses in your email settings.</FormDescription>
+              <FormDescription>Bạn có thể quản lý trong phần cài đặt danh mục.</FormDescription>
               <FormMessage />
             </FormItem>
           )}

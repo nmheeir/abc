@@ -19,7 +19,7 @@ export function RowActionEdit({ item }: { item: Category }) {
           setOpen(true);
         }}
       >
-        Edit
+        Chỉnh sửa
       </DropdownMenuItem>
       <RowActionEditContent
         category={item}

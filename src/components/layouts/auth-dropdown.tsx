@@ -19,6 +19,7 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { cn } from '@/libs/utils';
+import { useCheckRole } from "@/api/auth/use-check-role";
 
 type AuthDropdownProps = {
   className?: string;
@@ -29,20 +30,22 @@ export function AuthDropdown({
   ...props
 }: AuthDropdownProps) {
   const { loading, logout, isAuthenticated } = useAuth();
+  const {data: roleData, isLoading: roleLoading} = useCheckRole();
   const { data, isLoading } = useProfile({ enabled: isAuthenticated });
 
-  if (loading || isLoading) {
+  if (loading || isLoading || roleLoading) {
     return null;
   }
 
   const user = data?.data;
+  const role = roleData?.role;  
 
   if (!isAuthenticated) {
     return (
       <Button size="sm" className={cn(className)} {...props} asChild>
         <Link href="/signin">
-          Sign In
-          <span className="sr-only">Sign In</span>
+          Đăng nhập
+          <span className="sr-only">Đăng nhập</span>
         </Link>
       </Button>
     );
@@ -80,7 +83,7 @@ export function AuthDropdown({
                 className="mr-2 size-4 shrink-0"
                 aria-hidden="true"
               />
-              <span className="flex-1 text-left">Logout</span>
+              <span className="flex-1 text-left">Đăng xuất</span>
               <DropdownMenuShortcut>⇧⌘Q</DropdownMenuShortcut>
             </Link>
           </DropdownMenuItem>
@@ -113,7 +116,7 @@ export function AuthDropdown({
               {user.fullname}
             </p>
             <p className="text-xs leading-none text-muted-foreground">
-              {user.role ?? 'User'}
+              {role ?? 'User'}
             </p>
           </div>
         </div>
@@ -137,7 +140,7 @@ export function AuthDropdown({
             }}
           >
             <Icons.logout className="mr-2 size-4 shrink-0" aria-hidden="true" />
-            <span className="flex-1 text-left">Logout</span>
+            <span className="flex-1 text-left">Đăng xuất</span>
             <DropdownMenuShortcut>⇧⌘Q</DropdownMenuShortcut>
           </Link>
         </DropdownMenuItem>
@@ -152,7 +155,7 @@ function AuthDropdownGroup() {
       <DropdownMenuItem asChild>
         <Link href="/dashboard/profile">
           <Icons.layoutDashboard className="mr-2 size-4" aria-hidden="true" />
-          Dashboard
+          Bảng điều khiển
           <DropdownMenuShortcut>⌘D</DropdownMenuShortcut>
         </Link>
       </DropdownMenuItem>

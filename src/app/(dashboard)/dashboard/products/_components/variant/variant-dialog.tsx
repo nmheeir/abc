@@ -36,7 +36,7 @@ import {
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Separator } from '@/components/ui/separator';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { cn } from '@/libs/utils';
+import { cn, formatCurrency, formatDate } from '@/libs/utils';
 import { DigitalKeyTable } from '../digital-key/digital-key-table';
 
 type ProductVariantDialogProps = {
@@ -44,48 +44,31 @@ type ProductVariantDialogProps = {
   trigger?: React.ReactNode;
 };
 
-export function ProductVariantDialog({ variant, trigger }: ProductVariantDialogProps) {
-  const formatCurrency = (amount: string) => {
-    return new Intl.NumberFormat('vi-VN', {
-      style: 'currency',
-      currency: 'VND',
-    }).format(Number.parseFloat(amount));
-  };
-
+export function ProductVariantDialog ( { variant, trigger }: ProductVariantDialogProps ) {
   const isDigitalProduct = variant.product.product_type === 'CARD_DIGITAL_KEY';
 
-  const formatDate = (dateString: string) => {
-    return new Intl.DateTimeFormat('vi-VN', {
-      year: 'numeric',
-      month: 'long',
-      day: 'numeric',
-      hour: '2-digit',
-      minute: '2-digit',
-    }).format(new Date(dateString));
-  };
-
-  const getStockStatus = (quantity: number, reserved: number) => {
+  const getStockStatus = ( quantity: number, reserved: number ) => {
     const available = quantity - reserved;
-    if (available <= 0) {
+    if ( available <= 0 ) {
       return { status: 'out-of-stock', color: 'destructive', icon: Minus };
     }
-    if (available < 10) {
+    if ( available < 10 ) {
       return { status: 'low-stock', color: 'destructive', icon: TrendingDown };
     }
-    if (available < 50) {
+    if ( available < 50 ) {
       return { status: 'medium-stock', color: 'secondary', icon: Minus };
     }
     return { status: 'in-stock', color: 'default', icon: TrendingUp };
   };
 
   const getDiscountPercent = () => {
-    const price = Number.parseFloat(variant.price);
-    const discount = Number.parseFloat(variant.discount);
-    return price > 0 ? Math.round((discount / price) * 100) : 0;
+    const price = Number.parseFloat( variant.price );
+    const discount = Number.parseFloat( variant.discount );
+    return price > 0 ? Math.round( ( discount / price ) * 100 ) : 0;
   };
 
-  const mainImage = variant.images.find(img => img.is_main) || variant.images[0];
-  const stockInfo = variant.stock ? getStockStatus(variant.stock.quantity, variant.stock.reserved) : null;
+  const mainImage = variant.images.find( img => img.is_main ) || variant.images[0];
+  const stockInfo = variant.stock ? getStockStatus( variant.stock.quantity, variant.stock.reserved ) : null;
 
   return (
     <Dialog>
@@ -161,13 +144,13 @@ export function ProductVariantDialog({ variant, trigger }: ProductVariantDialogP
                   </CardHeader>
                   <CardContent>
                     <div className="text-2xl font-bold text-green-600">
-                      {formatCurrency(variant.price)}
+                      {formatCurrency( variant.price )}
                     </div>
                     {variant.cost_price && (
                       <div className="mt-1 text-sm text-muted-foreground">
                         Cost price:
                         {' '}
-                        {formatCurrency(variant.cost_price)}
+                        {formatCurrency( variant.cost_price )}
                       </div>
                     )}
                   </CardContent>
@@ -182,7 +165,7 @@ export function ProductVariantDialog({ variant, trigger }: ProductVariantDialogP
                   </CardHeader>
                   <CardContent>
                     <div className="text-2xl font-bold text-orange-600">
-                      {formatCurrency(variant.discount)}
+                      {formatCurrency( variant.discount )}
                     </div>
                     {getDiscountPercent() > 0 && (
                       <Badge variant="secondary" className="mt-2">
@@ -247,21 +230,27 @@ export function ProductVariantDialog({ variant, trigger }: ProductVariantDialogP
                     <div className="space-y-2">
                       <div className="flex justify-between">
                         <span className="text-sm font-medium">Màu sắc:</span>
-                        <div className="flex items-center gap-2">
-                          <div
-                            className="h-4 w-4 rounded-full border-2 border-gray-200"
-                            style={{ backgroundColor: variant.color.toLowerCase() }}
-                          />
-                          <span className="text-sm text-muted-foreground capitalize">{variant.color}</span>
-                        </div>
+                        {variant.color ? (
+                          <div className="flex items-center gap-2">
+                            <div
+                              className="h-4 w-4 rounded-full border-2 border-gray-200"
+                              style={{ backgroundColor: variant.color.toLowerCase() }}
+                            />
+                            <span className="text-sm text-muted-foreground capitalize">
+                              {variant.color}
+                            </span>
+                          </div>
+                        ) : (
+                          <span className="text-sm text-muted-foreground italic">Không có</span>
+                        )}
                       </div>
                       <div className="flex justify-between">
                         <span className="text-sm font-medium">Tạo lúc:</span>
-                        <span className="text-sm text-muted-foreground">{formatDate(variant.createdAt)}</span>
+                        <span className="text-sm text-muted-foreground">{formatDate( variant.createdAt )}</span>
                       </div>
                       <div className="flex justify-between">
                         <span className="text-sm font-medium">Cập nhật:</span>
-                        <span className="text-sm text-muted-foreground">{formatDate(variant.updatedAt)}</span>
+                        <span className="text-sm text-muted-foreground">{formatDate( variant.updatedAt )}</span>
                       </div>
                     </div>
                   </div>
@@ -340,7 +329,7 @@ export function ProductVariantDialog({ variant, trigger }: ProductVariantDialogP
                   </CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <ImagesTab images={variant.images} />
+                  <ImagesTab images={variant.images} variantId={variant.id} />
                 </CardContent>
               </Card>
             </TabsContent>
@@ -355,19 +344,19 @@ export function ProductVariantDialog({ variant, trigger }: ProductVariantDialogP
                 </CardHeader>
                 <CardContent>
                   <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-                    {Object.entries(variant.other_attributes).map(([key, value]) => (
+                    {Object.entries( variant.other_attributes ).map( ( [key, value] ) => (
                       <div key={key} className="flex items-center justify-between rounded-lg bg-muted/50 p-3">
                         <span className="font-medium capitalize">
-                          {key.replace('_', ' ')}
+                          {key.replace( '_', ' ' )}
                           :
                         </span>
                         <Badge variant="outline" className="ml-2">
                           {value}
                         </Badge>
                       </div>
-                    ))}
+                    ) )}
                   </div>
-                  {Object.keys(variant.other_attributes).length === 0 && (
+                  {Object.keys( variant.other_attributes ).length === 0 && (
                     <div className="py-8 text-center text-muted-foreground">
                       <FileText className="mx-auto mb-2 h-8 w-8 opacity-50" />
                       <p>Không có thuộc tính bổ sung</p>
@@ -411,7 +400,7 @@ export function ProductVariantDialog({ variant, trigger }: ProductVariantDialogP
                       </div>
                       <div className="flex justify-between text-sm">
                         <span className="font-medium">Cập nhật:</span>
-                        <span className="text-muted-foreground">{formatDate(variant.stock.updatedAt)}</span>
+                        <span className="text-muted-foreground">{formatDate( variant.stock.updatedAt )}</span>
                       </div>
                     </div>
                   </CardContent>
@@ -432,36 +421,36 @@ export function ProductVariantDialog({ variant, trigger }: ProductVariantDialogP
   );
 }
 
-function ImagesTab({ images, variantId }: { images: ProductImage[]; variantId: string }) {
-  const [selectedImage, setSelectedImage] = useState<ProductImage | null>(null);
-  const [openDialog, setOpenDialog] = useState(false);
+function ImagesTab ( { images, variantId }: { images: ProductImage[]; variantId: string } ) {
+  const [selectedImage, setSelectedImage] = useState<ProductImage | null>( null );
+  const [openDialog, setOpenDialog] = useState( false );
   const { mutateAsync: updateMainImage } = useUpdateMainImage();
 
   const handleConfirm = async () => {
-    if (!selectedImage) {
+    if ( !selectedImage ) {
       return;
     }
     try {
-      await updateMainImage({ id: variantId, file: selectedImage.id });
-      toast.success('Cập nhật ảnh chính thành công!');
-    } catch (err) {
-      console.error(err);
-      toast.error('Có lỗi xảy ra khi cập nhật ảnh chính');
+      await updateMainImage( { id: variantId, file: selectedImage.id } );
+      toast.success( 'Cập nhật ảnh chính thành công!' );
+    } catch ( err ) {
+      console.error( err );
+      toast.error( 'Có lỗi xảy ra khi cập nhật ảnh chính' );
     } finally {
-      setOpenDialog(false);
-      setSelectedImage(null);
+      setOpenDialog( false );
+      setSelectedImage( null );
     }
   };
 
   return (
     <div>
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {images.map((image, index) => (
+        {images.map( ( image, index ) => (
           <div key={image.id} className="group relative">
             <div className="aspect-square overflow-hidden rounded-lg border-2 border-border">
               <Image
                 src={image.product_url}
-                alt={`Product ${index + 1}`}
+                alt={`Product ${ index + 1 }`}
                 width={64}
                 height={64}
                 className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
@@ -473,15 +462,14 @@ function ImagesTab({ images, variantId }: { images: ProductImage[]; variantId: s
               && (
                 <Button
                   onClick={() => {
-                    setSelectedImage(image);
-                    setOpenDialog(true);
+                    setSelectedImage( image );
+                    setOpenDialog( true );
                   }}
                   className="absolute top-2 right-2 rounded-full bg-white/80 p-1 shadow hover:bg-white"
                 >
                   <CheckCircle
-                    className={`h-5 w-5 ${
-                      image.is_main ? 'text-yellow-500' : 'text-gray-500'
-                    }`}
+                    className={`h-5 w-5 ${ image.is_main ? 'text-yellow-500' : 'text-gray-500'
+                      }`}
                   />
                 </Button>
               )}
@@ -500,7 +488,7 @@ function ImagesTab({ images, variantId }: { images: ProductImage[]; variantId: s
               </p>
             </div>
           </div>
-        ))}
+        ) )}
       </div>
 
       {images.length === 0 && (
@@ -518,7 +506,7 @@ function ImagesTab({ images, variantId }: { images: ProductImage[]; variantId: s
           </DialogHeader>
           <p>Bạn có chắc muốn đặt ảnh này làm ảnh chính cho sản phẩm?</p>
           <DialogFooter className="mt-4">
-            <Button variant="outline" onClick={() => setOpenDialog(false)}>
+            <Button variant="outline" onClick={() => setOpenDialog( false )}>
               Hủy
             </Button>
             <Button onClick={handleConfirm}>Xác nhận</Button>

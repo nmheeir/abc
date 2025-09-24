@@ -7,6 +7,8 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
 } from '@/components/ui/sidebar';
+import { Icon } from "lucide-react";
+import { ModeToggle } from "@/components/layouts/mode-toggle";
 
 const navSecondary = [
   {
@@ -29,16 +31,7 @@ export function NavSecondary({
     <SidebarGroup {...props}>
       <SidebarGroupContent>
         <SidebarMenu>
-          {navSecondary.map(item => (
-            <SidebarMenuItem key={item.title}>
-              <SidebarMenuButton asChild>
-                <Link href={item.url}>
-                  <item.icon />
-                  <span>{item.title}</span>
-                </Link>
-              </SidebarMenuButton>
-            </SidebarMenuItem>
-          ))}
+          <ModeToggle />
         </SidebarMenu>
       </SidebarGroupContent>
     </SidebarGroup>

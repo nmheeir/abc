@@ -165,12 +165,13 @@ export default function CheckoutPaymentPageClient() {
           {' '}
           {isDigital ? 'Digital' : 'Vật lý'}
         </h1>
-        <AlertCard
-          className="border-yellow-200 bg-yellow-50"
-          title="Giỏ hàng trống"
-          description="Giỏ hàng của bạn hiện không có sản phẩm. Vui lòng thêm sản phẩm để tiếp tục."
-          icon="shoppingCart"
-        />
+       <AlertCard
+        className="border-yellow-200 bg-yellow-50 dark:border-yellow-600 dark:bg-yellow-900/30"
+        title="Giỏ hàng trống"
+        description="Giỏ hàng của bạn hiện không có sản phẩm. Vui lòng thêm sản phẩm để tiếp tục."
+        icon="shoppingCart"
+      />
+
       </div>
     );
   }

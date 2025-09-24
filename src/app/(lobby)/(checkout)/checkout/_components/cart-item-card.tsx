@@ -4,7 +4,7 @@ import Image from 'next/image';
 import React, { useState } from 'react';
 import { Icons } from '@/components/icons';
 import { Button } from '@/components/ui/button';
-import { formatPrice } from '@/libs/utils';
+import { formatCurrency, formatPrice } from '@/libs/utils';
 
 export function CartItemCard({
   item,
@@ -78,7 +78,7 @@ export function CartItemCard({
                 {item.id.slice(0, 8)}
               </div>
               <div className="mt-2 text-sm text-muted-foreground">
-                {formatPrice(item.price)}
+                {formatCurrency(item.price)}
               </div>
             </div>
 

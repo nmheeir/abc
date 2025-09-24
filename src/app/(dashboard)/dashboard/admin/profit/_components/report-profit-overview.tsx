@@ -116,7 +116,9 @@ export function ReportProfitOverview({ data }: Props) {
                 cy="50%"
                 outerRadius={100}
                 dataKey="value"
-                label
+                label={({ value }) =>
+                  `${value.toLocaleString("vi-VN")} ₫`
+                }
               >
                 {chartData.map((_, index) => (
                   <Cell

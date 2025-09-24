@@ -3,7 +3,8 @@ import type { Order } from '@/api/schemas/order/order.schema';
 import { Badge } from '@/components/ui/badge';
 import { Checkbox } from '@/components/ui/checkbox';
 import OrderRowAction from './order-row-action';
-import { formatCurrency, formatDate, orderStatusColor, paymentMethodColor } from './utils';
+import { orderStatusColor, paymentMethodColor } from "@/libs/enum-colors";
+import { formatCurrency, formatDate } from "@/libs/utils";
 
 export const orderColumns: ColumnDef<Order>[] = [
   // Checkbox select

@@ -31,58 +31,46 @@ export function CartSummary({
   );
 
   if (count === 0) {
-    return (
-      null
-    );
+    return null;
   }
 
   return (
     <div className="mx-6 my-6 flex justify-end">
       <div className="w-full max-w-md space-y-3">
         <div className="flex justify-between text-sm text-muted-foreground">
-          <span>Items</span>
+          <span>Sản phẩm</span>
           <span>{count}</span>
         </div>
-        {
-          isDigital
-            ? (
-                <div className="flex justify-between text-sm text-muted-foreground">
-                  <span>Taxes</span>
-                  <span>Calculated at checkout</span>
-                </div>
-              )
-            : (
-                <>
-                  <div className="flex justify-between text-sm text-muted-foreground">
-                    <span>Shipping</span>
-                    <span>Calculated at checkout</span>
-                  </div>
-                  <div className="flex justify-between text-sm text-muted-foreground">
-                    <span>Taxes</span>
-                    <span>Calculated at checkout</span>
-                  </div>
-                </>
-              )
-        }
+        {isDigital ? (
+          <div className=""></div>
+        ) : (
+          <>
+            <div className="flex justify-between text-sm text-muted-foreground">
+              <span>Vận chuyển</span>
+              <span>Tính khi thanh toán</span>
+            </div>
+            <div className="flex justify-between text-sm text-muted-foreground">
+              <span>Thuế</span>
+              <span>Tính khi thanh toán</span>
+            </div>
+          </>
+        )}
         <Separator />
         <div className="flex justify-between text-base font-semibold">
           <span>
-            {isDigital ? 'Digital' : 'Physical'}
-            {' '}
-            Total
+            {isDigital ? 'Tổng sản phẩm số' : 'Tổng sản phẩm vật lý'}
           </span>
           <span>{formatPrice(total)}</span>
         </div>
-        {!isPayment
-          && (
-            <Button
-              onClick={() => {
-                router.push(`/checkout/payment?type=${activeTab}`);
-              }}
-            >
-              Continue to checkout
-            </Button>
-          )}
+        {!isPayment && (
+          <Button
+            onClick={() => {
+              router.push(`/checkout/payment?type=${activeTab}`);
+            }}
+          >
+            Tiếp tục thanh toán
+          </Button>
+        )}
       </div>
     </div>
   );

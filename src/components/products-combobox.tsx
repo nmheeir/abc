@@ -46,8 +46,8 @@ export function ProductsCombobox() {
         onClick={() => setOpen(true)}
       >
         <SearchIcon className="size-4 xl:mr-2" aria-hidden="true" />
-        <span className="hidden xl:inline-flex">Search products...</span>
-        <span className="sr-only">Search products</span>
+        <span className="hidden xl:inline-flex">Tìm kiếm sản phẩm...</span>
+        <span className="sr-only">Tìm kiếm sản phẩm</span>
         <Kbd
           title={'Command'}
           className="pointer-events-none absolute top-1.5 right-1.5 hidden xl:block"
@@ -67,7 +67,7 @@ export function ProductsCombobox() {
         }}
       >
         <CommandInput
-          placeholder="Search products..."
+          placeholder="Tìm kiếm sản phẩm..."
           value={query}
           onValueChange={setQuery}
           onKeyDown={(e) => {
@@ -113,7 +113,7 @@ function ProductSearchResponse({
   if (!query || query.trim().length === 0) {
     return (
       <div className="py-6 text-center text-sm text-gray-500">
-        Please enter a keyword to search.
+        Vui lòng nhập một từ khóa để tìm kiếm.
       </div>
     );
   }
@@ -144,7 +144,7 @@ function ProductSearchResponse({
   if (searchResponse.products.length === 0 && searchResponse.variants.length === 0) {
     return (
       <CommandEmpty className="py-6 text-center text-sm">
-        No data found
+        Không tìm thấy dữ liệu
       </CommandEmpty>
     );
   }
@@ -152,7 +152,7 @@ function ProductSearchResponse({
   return (
     <CommandList>
       {searchResponse.products?.length > 0 && (
-        <CommandGroup heading="Products">
+        <CommandGroup heading="Sản phẩm">
           {searchResponse.products.map(product => (
             <CommandItem
               key={product.id}
@@ -205,7 +205,7 @@ function ProductSearchResponse({
       )}
 
       {searchResponse.variants?.length > 0 && (
-        <CommandGroup heading="Refine by">
+        <CommandGroup heading="Biến thể">
           {searchResponse.variants.map(variant => (
             <CommandItem asChild key={variant.id} value={variant.variant_name}>
               <a

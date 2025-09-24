@@ -1,29 +1,19 @@
 /* eslint-disable no-console */
 'use client';
 
-import type {
-  z,
-} from 'zod';
+import type { z } from 'zod';
 import type { Brand } from '@/api/schemas/brand/brand.schema';
 import type { UpdateBrand } from '@/api/schemas/brand/update-brand.schema';
 
-import {
-  zodResolver,
-} from '@hookform/resolvers/zod';
+import { zodResolver } from '@hookform/resolvers/zod';
 import { useQueryClient } from '@tanstack/react-query';
 import { isEqual } from 'lodash';
 import React, { useMemo } from 'react';
-import {
-  useForm,
-} from 'react-hook-form';
-import {
-  toast,
-} from 'sonner';
+import { useForm } from 'react-hook-form';
+import { toast } from 'sonner';
 import { useUpdateBrand } from '@/api/brand/use-update';
 import { updateBrandSchema } from '@/api/schemas/brand/update-brand.schema';
-import {
-  Button,
-} from '@/components/ui/button';
+import { Button } from '@/components/ui/button';
 import {
   Form,
   FormControl,
@@ -33,9 +23,7 @@ import {
   FormLabel,
   FormMessage,
 } from '@/components/ui/form';
-import {
-  Input,
-} from '@/components/ui/input';
+import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 
 type EditBrandFormProps = {
@@ -54,7 +42,7 @@ export function EditBrandForm({ item, onOpenChangeAction }: EditBrandFormProps) 
     seo_title: item.seo_title,
   }), [item]);
 
-  const form = useForm <UpdateBrand> ({
+  const form = useForm<UpdateBrand>({
     resolver: zodResolver(updateBrandSchema),
     defaultValues: {
       name: item.name,
@@ -66,18 +54,21 @@ export function EditBrandForm({ item, onOpenChangeAction }: EditBrandFormProps) 
 
   const values = form.watch();
 
-  const isUnchanged = useMemo(() => isEqual(values, defaultValues), [values, defaultValues]);
+  const isUnchanged = useMemo(
+    () => isEqual(values, defaultValues),
+    [values, defaultValues],
+  );
 
-  async function onSubmit(values: z.infer <typeof updateBrandSchema>) {
+  async function onSubmit(values: z.infer<typeof updateBrandSchema>) {
     try {
       console.log(values);
       await updateBrand({ id: item.id, data: values });
-      toast.success('Update brand info success');
+      toast.success('Cập nhật thương hiệu thành công');
       await queryClient.invalidateQueries({ queryKey: ['brands'] });
       onOpenChangeAction(false);
     } catch (error) {
       console.error('Form submission error', error);
-      toast.error('Failed to submit the form. Please try again.');
+      toast.error('Gửi biểu mẫu thất bại. Vui lòng thử lại.');
     }
   }
 
@@ -89,10 +80,10 @@ export function EditBrandForm({ item, onOpenChangeAction }: EditBrandFormProps) 
           name="name"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Brand name</FormLabel>
+              <FormLabel>Tên thương hiệu</FormLabel>
               <FormControl>
                 <Input
-                  placeholder="Brand name"
+                  placeholder="Tên thương hiệu"
                   type=""
                   {...field}
                 />
@@ -107,15 +98,15 @@ export function EditBrandForm({ item, onOpenChangeAction }: EditBrandFormProps) 
           name="description"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Brand Description</FormLabel>
+              <FormLabel>Mô tả thương hiệu</FormLabel>
               <FormControl>
                 <Textarea
-                  placeholder="Brand description"
+                  placeholder="Mô tả thương hiệu"
                   className="resize-none"
                   {...field}
                 />
               </FormControl>
-              <FormDescription>This is your public display name.</FormDescription>
+              <FormDescription>Đây là mô tả công khai của thương hiệu.</FormDescription>
               <FormMessage />
             </FormItem>
           )}
@@ -126,10 +117,10 @@ export function EditBrandForm({ item, onOpenChangeAction }: EditBrandFormProps) 
           name="seo_title"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Seo Title</FormLabel>
+              <FormLabel>Tiêu đề SEO</FormLabel>
               <FormControl>
                 <Input
-                  placeholder="Brand Seo Title"
+                  placeholder="Tiêu đề SEO thương hiệu"
                   type=""
                   {...field}
                 />
@@ -144,10 +135,10 @@ export function EditBrandForm({ item, onOpenChangeAction }: EditBrandFormProps) 
           name="seo_description"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Seo Description</FormLabel>
+              <FormLabel>Mô tả SEO</FormLabel>
               <FormControl>
                 <Textarea
-                  placeholder="Brand Seo Description"
+                  placeholder="Mô tả SEO thương hiệu"
                   className="resize-none"
                   {...field}
                 />

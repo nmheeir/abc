@@ -18,7 +18,7 @@ export const productVariantSchema = z.object({
   price: z.string(),
   cost_price: z.string().optional(),
   discount: z.string(),
-  color: z.string(),
+  color: z.string().optional().nullable(),
   other_attributes: z.record(z.string(), z.string()),
   images: z.array(productImageSchema),
   product: productSchema,

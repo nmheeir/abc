@@ -17,15 +17,19 @@ export function formatPrice(
   }).format(Number(price));
 }
 
-export function formatDate(
-  date: Date | string | number,
-  opts: Intl.DateTimeFormatOptions = {},
-) {
-  return new Intl.DateTimeFormat('en-US', {
-    month: opts.month ?? 'long',
-    day: opts.day ?? 'numeric',
-    year: opts.year ?? 'numeric',
-    ...opts,
-  }).format(new Date(date));
+export function formatCurrency(value: string | number): string {
+  const num = typeof value === 'string' ? Number.parseFloat(value) : value;
+  return num.toLocaleString('vi-VN', { style: 'currency', currency: 'VND' });
+}
+
+export function formatDate(value: string): string {
+  const date = new Date(value);
+  return date.toLocaleString('vi-VN', {
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+    hour: '2-digit',
+    minute: '2-digit',
+  });
 }
 

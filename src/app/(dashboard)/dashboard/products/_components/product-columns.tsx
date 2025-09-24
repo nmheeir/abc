@@ -4,28 +4,29 @@ import { Icons } from '@/components/icons';
 import { Badge } from '@/components/ui/badge';
 import { Checkbox } from '@/components/ui/checkbox';
 import { ProductViewerRow } from './product-viewer-row';
+import { productStatusColor, productTypeColor } from "@/libs/enum-colors";
 
 export const productColumns: ColumnDef<Product>[] = [
   {
     id: 'select',
-    header: ({ table }) => (
+    header: ( { table } ) => (
       <div className="flex items-center justify-center">
         <Checkbox
           checked={
             table.getIsAllPageRowsSelected()
-            || (table.getIsSomePageRowsSelected() && 'indeterminate')
+            || ( table.getIsSomePageRowsSelected() && 'indeterminate' )
           }
-          onCheckedChange={value => table.toggleAllPageRowsSelected(!!value)}
+          onCheckedChange={value => table.toggleAllPageRowsSelected( !!value )}
           aria-label="Select all"
         />
       </div>
     ),
-    cell: ({ row }) => (
+    cell: ( { row } ) => (
       <div className="flex items-center justify-center">
         <Checkbox
           checked={row.getIsSelected()}
-          onCheckedChange={(value) => {
-            row.toggleSelected(!!value);
+          onCheckedChange={( value ) => {
+            row.toggleSelected( !!value );
           }}
           aria-label="Select row"
         />
@@ -37,7 +38,7 @@ export const productColumns: ColumnDef<Product>[] = [
   {
     accessorKey: 'header',
     header: () => <div className="w-full  text-left">Product</div>,
-    cell: ({ row }) => (
+    cell: ( { row } ) => (
       <ProductViewerRow item={row.original} />
     ),
     enableHiding: false,
@@ -45,9 +46,12 @@ export const productColumns: ColumnDef<Product>[] = [
   {
     accessorKey: 'type',
     header: () => <div className="w-full text-center">Type</div>,
-    cell: ({ row }) => (
+    cell: ( { row } ) => (
       <div className="flex justify-center ">
-        <Badge variant="outline" className="px-1.5 text-muted-foreground">
+        <Badge
+          variant="outline"
+          className={productTypeColor[row.original.product_type]}
+        >
           {row.original.product_type}
         </Badge>
       </div>
@@ -56,9 +60,12 @@ export const productColumns: ColumnDef<Product>[] = [
   {
     accessorKey: 'status',
     header: () => <div className="w-full  text-center">Status</div>,
-    cell: ({ row }) => (
+    cell: ( { row } ) => (
       <div className="flex justify-center">
-        <Badge variant="outline" className="px-1.5 text-muted-foreground">
+        <Badge 
+          variant="outline" 
+          className={productStatusColor[row.original.status]}
+        >
           {row.original.status}
         </Badge>
       </div>
@@ -67,7 +74,7 @@ export const productColumns: ColumnDef<Product>[] = [
   {
     accessorKey: 'slug',
     header: () => <div className="w-full text-center">Slug</div>,
-    cell: ({ row }) => (
+    cell: ( { row } ) => (
       <div className="flex justify-center ">
         <Badge variant="outline" className="px-1.5 text-muted-foreground">
           {row.original.slug}

@@ -1,4 +1,5 @@
 import { Badge } from '@/components/ui/badge';
+import { formatCurrency } from "@/libs/utils";
 
 type ProductTitleProps = {
   title: string;
@@ -8,7 +9,7 @@ type ProductTitleProps = {
   discount?: number; // giảm giá theo giá trị số
 };
 
-export default function ProductTitle({ title, currency = '$', price, discount, className }: ProductTitleProps) {
+export default function ProductTitle({ title, price, discount, className }: ProductTitleProps) {
   if (!price) {
     return null;
   }
@@ -31,19 +32,16 @@ export default function ProductTitle({ title, currency = '$', price, discount, c
             ? (
                 <>
                   <span className="text-2xl font-bold text-primary">
-                    {currency}
                     {discountedPrice.toFixed(2)}
                   </span>
                   <span className="text-lg text-muted-foreground line-through">
-                    {currency}
-                    {numericPrice.toFixed(2)}
+                    {formatCurrency(numericPrice)}
                   </span>
                 </>
               )
             : (
                 <span className="text-2xl font-bold text-primary">
-                  {currency}
-                  {numericPrice.toFixed(2)}
+                  {formatCurrency(numericPrice)}
                 </span>
               )}
         </div>

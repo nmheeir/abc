@@ -20,23 +20,24 @@ export function ModeToggle() {
         <Button variant="ghost" size="icon" className="size-8">
           <Icons.sun className="scale-100 rotate-0 transition-all dark:scale-0 dark:-rotate-90" />
           <Icons.moon className="absolute scale-0 rotate-90 transition-all dark:scale-100 dark:rotate-0" />
-          <span className="sr-only">Toggle theme</span>
+          <span className="sr-only">Chuyển đổi giao diện</span>
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">
         <DropdownMenuItem onClick={() => setTheme('light')}>
           <Icons.sun className="mr-2 size-4" />
-          <span>Light</span>
+          <span>Sáng</span>
         </DropdownMenuItem>
         <DropdownMenuItem onClick={() => setTheme('dark')}>
           <Icons.moon className="mr-2 size-4" />
-          <span>Dark</span>
+          <span>Tối</span>
         </DropdownMenuItem>
         <DropdownMenuItem onClick={() => setTheme('system')}>
           <Icons.laptop className="mr-2 size-4" />
-          <span>System</span>
+          <span>Theo hệ thống</span>
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
   );
 }
+

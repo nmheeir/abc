@@ -36,7 +36,7 @@ export default function AddressList({ data }: { data: Address[] }) {
                 <div className="flex items-center gap-2">
                   <span className="font-semibold">{addr.to_name}</span>
                   {addr.is_default && (
-                    <Badge variant="secondary">Mặc định</Badge>
+                    <Badge variant="default">Mặc định</Badge>
                   )}
                 </div>
                 <p className="text-sm text-muted-foreground">{addr.to_phone}</p>

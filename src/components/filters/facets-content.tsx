@@ -53,7 +53,7 @@ export default function FacetsContent({ className }: FacetsContentProps) {
         variant="outline"
         onClick={() => resetAllFilters()}
       >
-        Clear filter
+        Xóa bộ lọc
       </Button>
       <div className="mt-[-24px]">
         <Accordion

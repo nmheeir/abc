@@ -18,6 +18,7 @@ import { Alert, AlertDescription } from '@/components/ui/alert';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 
 import { Skeleton } from '@/components/ui/skeleton';
+import { formatCurrency } from "@/libs/utils";
 
 export function ReportSalesByYearChart() {
   const { data, isLoading, error } = useReportByYear();
@@ -58,9 +59,32 @@ export function ReportSalesByYearChart() {
             <ComposedChart data={chartData}>
               <CartesianGrid strokeDasharray="3 3" />
               <XAxis dataKey="year" />
-              <YAxis yAxisId="left" />
+              <YAxis
+                yAxisId="left"
+                tickFormatter={(value) => formatCurrency(value)}
+              />
               <YAxis yAxisId="right" orientation="right" />
-              <Tooltip />
+              <Tooltip
+                content={({ active, payload, label }) => {
+                  if (!active || !payload) return null;
+
+                  return (
+                    <div className="rounded-md border bg-white p-2 text-sm shadow-md dark:border-gray-700 dark:bg-gray-800 dark:text-gray-100">
+                      <p className="font-medium">Tháng {label}</p>
+                      {payload.map((entry, index) => (
+                        <p key={`item-${index}`} className="flex justify-between gap-2">
+                          <span>{entry.name}:</span>
+                          <span>
+                            {entry.name === 'Tổng doanh thu'
+                              ? formatCurrency(entry.value as number)
+                              : entry.value}
+                          </span>
+                        </p>
+                      ))}
+                    </div>
+                  );
+                }}
+              />
               <Legend />
               <Bar
                 yAxisId="left"

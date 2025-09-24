@@ -11,8 +11,9 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardTitle } from '@/components/ui/card';
 import { ScrollArea } from '@/components/ui/scroll-area';
-import { cn } from '@/libs/utils'; // Hàm cn từ shadcn/ui để merge className
+import { cn, formatCurrency } from '@/libs/utils'; // Hàm cn từ shadcn/ui để merge className
 import { Icons } from '../icons';
+import { productStatusColor } from "@/libs/enum-colors";
 
 type CartLineItemsProps = {
   items: CartItem[];
@@ -55,7 +56,7 @@ export function CartLineItems({
         ? (
             <div className="flex h-full w-full items-center justify-center py-10">
               <p className="text-sm text-gray-500">
-                Your cart is empty.
+                Giỏ hàng của bạn trống.
               </p>
             </div>
           )
@@ -89,9 +90,6 @@ export function CartItemUi({ item, onDeleteAction }: CartItemUiProps) {
   const handleDecrease = () => setQuantity(prev => (prev > 1 ? prev - 1 : 1));
   const handleIncrease = () => setQuantity(prev => (prev < maxStock ? prev + 1 : maxStock));
 
-  const formatPrice = (price: string) =>
-    new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(Number(price));
-
   return (
     <Card className="mx-4 grid grid-cols-[auto_1fr_auto] items-start gap-4 p-4">
       {/* Cột 1: Ảnh */}
@@ -108,13 +106,13 @@ export function CartItemUi({ item, onDeleteAction }: CartItemUiProps) {
       {/* Cột 2: Tên + trạng thái + giá */}
       <div className="flex flex-col gap-2">
         <CardTitle className="text-lg">{item.name}</CardTitle>
-        <Badge variant={item.productStatus === 'ACTIVE' ? 'default' : 'secondary'}>
+        <Badge variant="outline" className={productStatusColor[item.productStatus]}>
           {item.productStatus}
         </Badge>
         <div className="text-sm text-muted-foreground">
           Price:
           {' '}
-          {formatPrice(item.price)}
+          {formatCurrency(item.price)}
         </div>
       </div>
 

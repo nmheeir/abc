@@ -36,13 +36,13 @@ export const categoryColumn: ColumnDef<Category>[] = [
   },
   {
     accessorKey: 'name',
-    header: () => <div className="w-full text-left">Category Name</div>,
+    header: () => <div className="w-full text-left">Tên danh mục</div>,
     cell: ({ row }) => <CategoryViewerRow item={row.original} />,
     enableHiding: false,
   },
   {
     accessorKey: 'seo_description',
-    header: () => <div className="w-full  text-center">Seo Description</div>,
+    header: () => <div className="w-full  text-center">Thông tin SEO</div>,
     cell: ({ row }) => (
       <div className="flex justify-center ">
         {row.original.seo_description}
