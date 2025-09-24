@@ -36,9 +36,8 @@ export function ResetPasswordForm() {
 
       if (response?.statusCode === 201) {
         toast.success('Đã gửi email xác nhận thành công', {
-          description: 'Vui lòng kiểm tra hộp thư để lấy mã xác nhận 6 chữ số.',
+          description: 'Vui lòng kiểm tra hộp thư để lấy liên kết đặt lại mật khẩu.',
         });
-        // router.push('/signin/reset-password/confirm');
       } else {
         toast.error('Có lỗi xảy ra, vui lòng thử lại');
       }

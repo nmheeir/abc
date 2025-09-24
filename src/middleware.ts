@@ -30,6 +30,27 @@ export default async function middleware(request: NextRequest) {
 
   console.log('[MIDDLEWARE] isPublicRoute:', isPublicRoute);
 
+  
+  if (pathname.startsWith('/verify')) {
+    const email = request.nextUrl.searchParams.get('email');
+    const code = request.nextUrl.searchParams.get('code');
+
+    if (!email || !code) {
+      console.log('[MIDDLEWARE] → /verify thiếu params, redirect signin');
+      return NextResponse.redirect(new URL('/signin', request.url));
+    }
+
+    if (token) {
+      console.log('[MIDDLEWARE] → /verify nhưng đã có token, redirect /');
+      return NextResponse.redirect(new URL('/', request.url));
+    }
+
+    // 🟢 Trường hợp hợp lệ: có email, code, chưa có token → cho đi tiếp
+    console.log('[MIDDLEWARE] → Pass through /verify');
+    return NextResponse.next();
+  }
+
+
   // 🛑 Nếu không có token và không phải route công khai → redirect signin
   if (!token && !isPublicRoute) {
     console.log('[MIDDLEWARE] → Redirect /signin (chưa có token)');

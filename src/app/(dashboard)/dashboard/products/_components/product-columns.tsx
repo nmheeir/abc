@@ -5,6 +5,8 @@ import { Badge } from '@/components/ui/badge';
 import { Checkbox } from '@/components/ui/checkbox';
 import { ProductViewerRow } from './product-viewer-row';
 import { productStatusColor, productTypeColor } from "@/libs/enum-colors";
+import { ProductRowAction } from "./actions/product-row-actions";
+import { Row } from "react-day-picker";
 
 export const productColumns: ColumnDef<Product>[] = [
   {
@@ -85,9 +87,9 @@ export const productColumns: ColumnDef<Product>[] = [
   },
   {
     id: 'actions',
-    cell: () => (
+    cell: ({row}) => (
       // <RowActions item={row.original} />
-      <Icons.ellipsisVertical className="size-4" />
+     <ProductRowAction item={row.original} />
     ),
   },
 ];

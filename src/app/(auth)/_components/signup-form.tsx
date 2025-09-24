@@ -14,6 +14,8 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { cn } from '@/libs/utils';
 import { SocialSignin } from './social-signin';
+import RedirectOverlay from "./redirect-overlay";
+import { toast } from "sonner";
 
 export default function SignUpForm({ className, ...props }: React.ComponentProps<'form'>) {
   const router = useRouter();
@@ -42,23 +44,18 @@ export default function SignUpForm({ className, ...props }: React.ComponentProps
       const result = await signupMutation.mutateAsync(data);
 
       if (result.statusCode !== 201) {
-        setError('root', {
-          type: 'manual',
-          message: result.message || 'Đăng ký thất bại',
-        });
+        toast.error(result.message || "Đăng ký thất bại");
         return;
       }
 
-      setIsRedirecting(true);
-      const redirectTo = searchParams.get('from') || '/signin';
+      toast.success("Đăng ký thành công, vui lòng kiểm tra email để xác thực tài khoản");
+
+      const redirectTo = searchParams.get("from") || "/signin";
       setTimeout(() => {
         router.replace(redirectTo);
       }, 500);
     } catch (err: any) {
-      setError('root', {
-        type: 'manual',
-        message: err?.message || 'Đăng ký thất bại',
-      });
+      toast.error(err?.response.data.message || "Đăng ký thất bại");
     }
   };
 
@@ -147,32 +144,7 @@ export default function SignUpForm({ className, ...props }: React.ComponentProps
 
       {/* Overlay khi redirect */}
       {isRedirecting && (
-        <div className="absolute inset-0 flex items-center justify-center bg-white transition-opacity duration-500">
-          <div className="flex flex-col items-center space-y-4">
-            <svg
-              className="h-10 w-10 animate-spin text-indigo-600"
-              xmlns="http://www.w3.org/2000/svg"
-              fill="none"
-              viewBox="0 0 24 24"
-            >
-              <circle
-                className="opacity-25"
-                cx="12"
-                cy="12"
-                r="10"
-                stroke="currentColor"
-                strokeWidth="4"
-              />
-              <path
-                className="opacity-75"
-                fill="currentColor"
-                d="M4 12a8 8 0 018-8V0C5.373 0
-                   0 5.373 0 12h4z"
-              />
-            </svg>
-            <p className="text-gray-600">Đang chuyển hướng...</p>
-          </div>
-        </div>
+        <RedirectOverlay isRedirecting={isRedirecting} />
       )}
     </div>
   );

@@ -17,6 +17,9 @@ export const useUpdateProduct = createMutation<Response, Variables, AxiosError>(
     apiClient({
       url: `products/${variables.id}`,
       method: 'PUT',
-      data: variables.data,
+      data: {
+        ...variables.data,
+        weight: 10
+      },
     }).then(response => response.data),
 });

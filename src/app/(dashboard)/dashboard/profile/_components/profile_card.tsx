@@ -279,11 +279,13 @@ function ProfileCardSkeleton() {
 function ProfileNoData() {
   const [fullname, setFullname] = useState('');
   const { mutateAsync, isPending } = useProfileCreate();
+  const queryClient = useQueryClient();
 
   async function handleCreateProfile() {
     try {
       await mutateAsync({ fullname });
       toast.success('Tạo hồ sơ mới thành công');
+      queryClient.invalidateQueries({queryKey: ['profiles']})
       setFullname('');
     } catch (err: any) {
       toast.error('Không thể tạo hồ sơ mới', {

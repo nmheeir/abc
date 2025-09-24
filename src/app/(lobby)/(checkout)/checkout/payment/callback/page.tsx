@@ -1,4 +1,3 @@
-import CheckoutPaymentPageClient from "../_components/checkout-payment-page-client";
 import CheckoutPaymentCallbackPageClient from "./_components/callback-page-client";
 
 export const dynamic = 'force-dynamic';

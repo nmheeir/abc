@@ -18,6 +18,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { ProductInfoEdit } from './product-info-edit';
 import { formatDate } from '@/libs/utils';
+import { productStatusColor } from "@/libs/enum-colors";
 
 type ProductInfoCardProps = {
   product: Product;
@@ -32,23 +33,10 @@ export default function ProductInfoCard({ product }: ProductInfoCardProps) {
   const brand = brands.find((b) => b.id === product.brand_id);
   const category = categories.find((c) => c.id === product.category_id);
 
-  const getStatusColor = (status: string) => {
-    switch (status.toLowerCase()) {
-      case 'active':
-        return 'bg-green-100 text-green-700 hover:bg-green-100 dark:bg-green-900 dark:text-green-300';
-      case 'inactive':
-        return 'bg-red-100 text-red-700 hover:bg-red-100 dark:bg-red-900 dark:text-red-300';
-      case 'draft':
-        return 'bg-yellow-100 text-yellow-700 hover:bg-yellow-100 dark:bg-yellow-900 dark:text-yellow-300';
-      default:
-        return 'bg-gray-100 text-gray-700 hover:bg-gray-100 dark:bg-gray-800 dark:text-gray-300';
-    }
-  };
-
   return (
     <div className="mx-auto max-w-6xl p-4">
       <Card className="w-full dark:border-gray-700 dark:bg-gray-900">
-        {/* Header Section */}
+        {/* Phần đầu */}
         <CardHeader>
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
             <div className="flex items-center gap-3">
@@ -56,7 +44,7 @@ export default function ProductInfoCard({ product }: ProductInfoCardProps) {
                 {product.name}
               </h1>
               <div className="flex gap-2">
-                <Badge className={getStatusColor(product.status)}>
+                <Badge className={productStatusColor[product.status]}>
                   {product.status}
                 </Badge>
                 <Badge
@@ -80,28 +68,28 @@ export default function ProductInfoCard({ product }: ProductInfoCardProps) {
         </CardHeader>
 
         <CardContent className="space-y-6">
-          {/* Row 1: Basic Info */}
+          {/* Hàng 1: Thông tin cơ bản */}
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
             {/* Product ID */}
             <div className="space-y-2">
               <div className="flex items-center gap-2 text-gray-500 dark:text-gray-400">
                 <Hash className="h-4 w-4" />
-                <span className="text-sm font-medium">Product ID:</span>
+                <span className="text-sm font-medium">Mã sản phẩm:</span>
               </div>
               <p className="rounded border bg-gray-50 px-3 py-2 font-mono text-sm dark:border-gray-700 dark:bg-gray-800 dark:text-gray-200">
                 {product.id}
               </p>
             </div>
 
-            {/* Category */}
+            {/* Danh mục */}
             <div className="space-y-2">
               <div className="flex items-center gap-2 text-gray-500 dark:text-gray-400">
                 <Tag className="h-4 w-4" />
-                <span className="text-sm font-medium">Category:</span>
+                <span className="text-sm font-medium">Danh mục:</span>
               </div>
               <div className="flex items-center gap-2">
                 <Badge className="bg-blue-50 text-blue-700 dark:bg-blue-900 dark:text-blue-200">
-                  {category?.name ?? 'No category'}
+                  {category?.name ?? 'Chưa có danh mục'}
                 </Badge>
                 <span className="text-sm text-gray-500 dark:text-gray-400">
                   {category?.slug ?? ''}
@@ -109,11 +97,11 @@ export default function ProductInfoCard({ product }: ProductInfoCardProps) {
               </div>
             </div>
 
-            {/* Brand */}
+            {/* Thương hiệu */}
             <div className="space-y-2">
               <div className="flex items-center gap-2 text-gray-500 dark:text-gray-400">
                 <Building2 className="h-4 w-4" />
-                <span className="text-sm font-medium">Brand:</span>
+                <span className="text-sm font-medium">Thương hiệu:</span>
               </div>
               <div className="flex items-center gap-2">
                 <Badge className="bg-purple-50 text-purple-700 dark:bg-purple-900 dark:text-purple-200">
@@ -126,37 +114,37 @@ export default function ProductInfoCard({ product }: ProductInfoCardProps) {
             </div>
           </div>
 
-          {/* Row 2: Description */}
+          {/* Hàng 2: Mô tả */}
           <div className="space-y-2">
             <div className="flex items-center gap-2 text-gray-500 dark:text-gray-400">
               <FileText className="h-4 w-4" />
-              <span className="text-sm font-medium">Description:</span>
+              <span className="text-sm font-medium">Mô tả:</span>
             </div>
             <p className="rounded-lg border bg-gray-50 p-4 leading-relaxed text-gray-700 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-300">
               {product.description}
             </p>
           </div>
 
-          {/* Row 3: URL & Slug */}
+          {/* Hàng 3: URL & Slug */}
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
             {/* Slug */}
             <div className="space-y-2">
               <div className="flex items-center gap-2 text-gray-500 dark:text-gray-400">
                 <ExternalLink className="h-4 w-4" />
-                <span className="text-sm font-medium">URL Slug:</span>
+                <span className="text-sm font-medium">Đường dẫn (Slug):</span>
               </div>
               <p className="rounded border bg-gray-50 px-3 py-2 font-mono text-sm text-blue-600 dark:border-gray-700 dark:bg-gray-800 dark:text-blue-300">
                 /{product.slug}
               </p>
             </div>
 
-            {/* Timestamps */}
+            {/* Thời gian tạo / cập nhật */}
             <div className="space-y-4">
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div className="space-y-2">
                   <div className="flex items-center gap-2 text-gray-500 dark:text-gray-400">
                     <Calendar className="h-4 w-4" />
-                    <span className="text-sm font-medium">Created:</span>
+                    <span className="text-sm font-medium">Ngày tạo:</span>
                   </div>
                   <p className="text-sm text-gray-700 dark:text-gray-300">
                     {formatDate(product.createdAt)}
@@ -165,7 +153,7 @@ export default function ProductInfoCard({ product }: ProductInfoCardProps) {
                 <div className="space-y-2">
                   <div className="flex items-center gap-2 text-gray-500 dark:text-gray-400">
                     <Clock className="h-4 w-4" />
-                    <span className="text-sm font-medium">Updated:</span>
+                    <span className="text-sm font-medium">Cập nhật lần cuối:</span>
                   </div>
                   <p className="text-sm text-gray-700 dark:text-gray-300">
                     {formatDate(product.updatedAt)}
@@ -175,20 +163,20 @@ export default function ProductInfoCard({ product }: ProductInfoCardProps) {
             </div>
           </div>
 
-          {/* Row 4: SEO Section */}
+          {/* Hàng 4: SEO */}
           <div className="border-t pt-6 dark:border-gray-700">
             <div className="mb-4 flex items-center gap-2 text-gray-700 dark:text-gray-300">
               <Search className="h-5 w-5" />
-              <h3 className="text-lg font-semibold">SEO Information</h3>
+              <h3 className="text-lg font-semibold">Thông tin SEO</h3>
             </div>
 
             <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
               {/* SEO Title */}
               <div className="space-y-2">
                 <div className="flex items-center gap-2 text-gray-500 dark:text-gray-400">
-                  <span className="text-sm font-medium">SEO Title:</span>
+                  <span className="text-sm font-medium">Tiêu đề SEO:</span>
                   <Badge variant="outline" className="text-xs dark:border-gray-700 dark:text-gray-300">
-                    {product.seo_title.length} chars
+                    {product.seo_title.length} ký tự
                   </Badge>
                 </div>
                 <p className="rounded border-l-4 border-blue-200 bg-blue-50 p-3 text-sm text-gray-700 dark:border-blue-800 dark:bg-blue-950 dark:text-blue-200">
@@ -199,9 +187,9 @@ export default function ProductInfoCard({ product }: ProductInfoCardProps) {
               {/* SEO Description */}
               <div className="space-y-2">
                 <div className="flex items-center gap-2 text-gray-500 dark:text-gray-400">
-                  <span className="text-sm font-medium">SEO Description:</span>
+                  <span className="text-sm font-medium">Mô tả SEO:</span>
                   <Badge variant="outline" className="text-xs dark:border-gray-700 dark:text-gray-300">
-                    {product.seo_description.length} chars
+                    {product.seo_description.length} ký tự
                   </Badge>
                 </div>
                 <p className="rounded border-l-4 border-green-200 bg-green-50 p-3 text-sm text-gray-700 dark:border-green-800 dark:bg-green-950 dark:text-green-200">
@@ -211,11 +199,11 @@ export default function ProductInfoCard({ product }: ProductInfoCardProps) {
             </div>
           </div>
 
-          {/* Row 5: Reference IDs */}
+          {/* Hàng 5: ID tham chiếu */}
           {(product.category_id || product.brand_id) && (
             <div className="border-t pt-4 dark:border-gray-700">
               <h4 className="mb-3 text-sm font-medium text-gray-500 dark:text-gray-400">
-                Reference IDs
+                ID tham chiếu
               </h4>
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 {product.category_id && (

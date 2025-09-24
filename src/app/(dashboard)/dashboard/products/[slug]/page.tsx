@@ -1,4 +1,4 @@
-import { AnimatedProductSection } from '../_components/animated-product-section';
+import { AnimatedProductSection } from "../_components/animated-product-section";
 
 type DashboardProductDetailPageProps = {
   params: Promise<{ slug: string }>;

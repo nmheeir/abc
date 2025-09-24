@@ -48,7 +48,7 @@ export function VariantActionCsvContent({ item }: { item: ProductVariant }) {
   return (
     <Dialog>
       <DialogTrigger>
-        Add Stock
+        Thêm kho (CSV)
       </DialogTrigger>
       <DialogContent className="lg:min-w-4xl">
         <UploadCsvForm item={item} />
@@ -67,10 +67,10 @@ function UploadCsvForm({ item }: { item: ProductVariant }) {
   const { mutateAsync } = useAddDigitalKey();
 
   const dropZoneConfig = {
-    maxFiles: 1, // chỉ 1 file CSV
+    maxFiles: 1,
     maxSize: 1024 * 1024 * 5,
     multiple: false,
-    accept: { 'text/csv': ['.csv'] }, // chỉ nhận file CSV
+    accept: { 'text/csv': ['.csv'] },
   };
 
   const form = useForm<z.infer<typeof formSchema>>({
@@ -86,13 +86,13 @@ function UploadCsvForm({ item }: { item: ProductVariant }) {
           header: false,
           skipEmptyLines: true,
           complete: (result) => {
-            console.log('CSV Data:', result.data);
+            console.log('Dữ liệu CSV:', result.data);
             setCsvData(result.data as any[]);
-            toast.success('CSV parsed successfully.');
+            toast.success('Phân tích CSV thành công.');
           },
           error: (err) => {
-            console.error('Parsing error:', err);
-            toast.error('Failed to parse CSV.');
+            console.error('Lỗi khi phân tích:', err);
+            toast.error('Không thể phân tích tệp CSV.');
           },
         });
       }
@@ -101,20 +101,16 @@ function UploadCsvForm({ item }: { item: ProductVariant }) {
   }
 
   function handleFileUpload(fileList: File[] | null) {
-    console.log('📂 handleFileUpload called. File list:', fileList);
+    console.log('📂 File được chọn:', fileList);
 
     setFiles(fileList);
 
     if (fileList && fileList.length > 0) {
       const file = fileList[0];
-      console.log('✅ File selected:');
-      console.log('   • Name:', file.name);
-      console.log('   • Type:', file.type); // mimetype (text/csv, application/vnd.ms-excel, …)
-      console.log('   • Size:', file.size, 'bytes');
-      console.log('   • Last modified:', new Date(file.lastModified).toLocaleString());
+      console.log('✅ File đã chọn:', file.name);
       parseCsv(file);
     } else {
-      console.warn('⚠️ No file selected, resetting csvData.');
+      console.warn('⚠️ Không có file nào được chọn, reset dữ liệu CSV.');
       setCsvData(null);
     }
   }
@@ -128,25 +124,25 @@ function UploadCsvForm({ item }: { item: ProductVariant }) {
   async function onSubmit(values: z.infer<typeof formSchema>) {
     try {
       if (!files || !csvData) {
-        toast.error('Please upload a CSV file first.');
+        toast.error('Vui lòng tải lên tệp CSV trước.');
         return;
       }
       mutateAsync(
         { id: item.id, file: files![0]! },
         {
           onSuccess: (res) => {
-            console.log('Upload success:', res);
-            toast.success('CSV uploaded successfully!');
+            console.log('Upload thành công:', res);
+            toast.success('Tải CSV thành công!');
           },
           onError: (err: any) => {
-            console.error('Upload error:', err);
-            toast.error('Upload failed!');
+            console.error('Lỗi upload:', err);
+            toast.error('Tải CSV thất bại!');
           },
         },
       );
       handleRemoveFile();
     } catch (err) {
-      console.log('On submit failed: ', err, values);
+      console.log('Submit thất bại: ', err, values);
     }
   }
 
@@ -160,92 +156,88 @@ function UploadCsvForm({ item }: { item: ProductVariant }) {
         }}
         className="mx-auto max-w-3xl space-y-8 py-10"
       >
-        {!csvData
-          ? (
-              <FormField
-                control={form.control}
-                name="csvFile"
-                render={() => (
-                  <FormItem>
-                    <FormLabel>Upload CSV File</FormLabel>
-                    <FormControl>
-                      <FileUploader
-                        value={files}
-                        onValueChange={handleFileUpload}
-                        dropzoneOptions={dropZoneConfig}
-                        className="relative rounded-lg bg-background p-2"
-                      >
-                        <FileInput
-                          id="fileInput"
-                          className="outline-1 outline-slate-500 outline-dashed"
-                        >
-                          <div className="flex w-full flex-col items-center justify-center p-8 ">
-                            <CloudUpload className="h-10 w-10 text-gray-500" />
-                            <p className="mb-1 text-sm text-gray-500 dark:text-gray-400">
-                              <span className="font-semibold">Click to upload</span>
-                          &nbsp; or drag and drop
-                            </p>
-                            <p className="text-xs text-gray-500 dark:text-gray-400">
-                              Only CSV files are allowed
-                            </p>
-                          </div>
-                        </FileInput>
-                        <FileUploaderContent>
-                          {files
-                            && files.length > 0
-                            && files.map((file, i) => (
-                              <FileUploaderItem key={i} index={i}>
-                                <Paperclip className="h-4 w-4 stroke-current" />
-                                <span>{file.name}</span>
-                              </FileUploaderItem>
-                            ))}
-                        </FileUploaderContent>
-                      </FileUploader>
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-            )
-          : (
-              <div className="space-y-4">
-                <div className="flex items-center justify-between">
-                  <h3 className="font-semibold">
-                    Digital Key for
-                    {' '}
-                    {item.variant_name}
-                  </h3>
-                  <Button variant="destructive" onClick={handleRemoveFile}>
-                    Remove File
-                  </Button>
-                </div>
-                <div className="max-h-[500px] overflow-auto rounded-md border">
-                  <table className="w-full table-fixed text-sm">
-                    <tbody>
-                      {csvData.map((row, idx) => (
-                        <tr key={idx}>
-                          {Object.values(row).map((val, i) => (
-                            <td key={i} className="truncate border px-2 py-1">
-                              {String(val)}
-                            </td>
-                          ))}
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-
-              </div>
+        {!csvData ? (
+          <FormField
+            control={form.control}
+            name="csvFile"
+            render={() => (
+              <FormItem>
+                <FormLabel>Tải lên tệp CSV</FormLabel>
+                <FormControl>
+                  <FileUploader
+                    value={files}
+                    onValueChange={handleFileUpload}
+                    dropzoneOptions={dropZoneConfig}
+                    className="relative rounded-lg bg-background p-2"
+                  >
+                    <FileInput
+                      id="fileInput"
+                      className="outline-1 outline-slate-500 outline-dashed"
+                    >
+                      <div className="flex w-full flex-col items-center justify-center p-8 ">
+                        <CloudUpload className="h-10 w-10 text-gray-500" />
+                        <p className="mb-1 text-sm text-gray-500 dark:text-gray-400">
+                          <span className="font-semibold">Bấm để tải lên</span>
+                          &nbsp; hoặc kéo thả vào đây
+                        </p>
+                        <p className="text-xs text-gray-500 dark:text-gray-400">
+                          Chỉ cho phép tệp CSV
+                        </p>
+                      </div>
+                    </FileInput>
+                    <FileUploaderContent>
+                      {files &&
+                        files.length > 0 &&
+                        files.map((file, i) => (
+                          <FileUploaderItem key={i} index={i}>
+                            <Paperclip className="h-4 w-4 stroke-current" />
+                            <span>{file.name}</span>
+                          </FileUploaderItem>
+                        ))}
+                    </FileUploaderContent>
+                  </FileUploader>
+                </FormControl>
+                <FormMessage />
+              </FormItem>
             )}
+          />
+        ) : (
+          <div className="space-y-4">
+            <div className="flex items-center justify-between">
+              <h3 className="font-semibold">
+                Danh sách key cho biến thể {item.variant_name}
+              </h3>
+              <Button variant="destructive" onClick={handleRemoveFile}>
+                Xóa tệp
+              </Button>
+            </div>
+            <div className="max-h-[500px] overflow-auto rounded-md border">
+              <table className="w-full table-fixed text-sm">
+                <tbody>
+                  {csvData.map((row, idx) => (
+                    <tr key={idx}>
+                      {Object.values(row).map((val, i) => (
+                        <td key={i} className="truncate border px-2 py-1">
+                          {String(val)}
+                        </td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        )}
         <Button
           type="submit"
           onClick={(e) => {
             e.stopPropagation();
           }}
         >
-          Submit
+          Xác nhận tải lên
         </Button>
       </form>
     </Form>
   );
 }
+

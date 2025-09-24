@@ -75,7 +75,7 @@ export function ProductVariantDialog ( { variant, trigger }: ProductVariantDialo
       <DialogTrigger asChild>
         {trigger || (
           <div>
-            Details
+          Xem chi tiết
           </div>
         )}
       </DialogTrigger>

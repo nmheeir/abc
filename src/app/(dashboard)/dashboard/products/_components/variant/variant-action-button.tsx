@@ -28,7 +28,7 @@ export function VariantActionButton({ item }: { item: ProductVariant }) {
         </Button>
       </DropdownMenuTrigger>
 
-      <DropdownMenuContent align="end" className="w-32">
+      <DropdownMenuContent align="end">
         {/* <RowActionDelete item={item} /> */}
         <VariantRowActionView item={item} />
         {item.product.product_type === ProductType.CARD_DIGITAL_KEY
@@ -37,11 +37,11 @@ export function VariantActionButton({ item }: { item: ProductVariant }) {
           item.product.product_type,
         ) && (
           <DropdownMenuItem onClick={() => setOpen(true)}>
-            Add Stock
+            Cập nhật tồn kho
           </DropdownMenuItem>
         )}
         <DropdownMenuItem onClick={() => setOpenImageDialog(true)}>
-          Add Image
+          Thêm ảnh
         </DropdownMenuItem>
       </DropdownMenuContent>
 

@@ -2,7 +2,7 @@ import ResetPasswordConfirmForm from "@/app/(auth)/_components/reset-password-co
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Enter your new password',
+  title: 'Đặt lại mật khẩu của bạn',
 };
 
 export default function ResetPasswordVerifyPage() {

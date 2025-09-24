@@ -3,21 +3,21 @@ import Image from 'next/image';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { VariantActionButton } from './variant-action-button';
-import { formatCurrency, formatPrice } from "@/libs/utils";
+import { formatCurrency } from "@/libs/utils";
 import { productStatusColor } from "@/libs/enum-colors";
 
 type VariantItemProps = {
   variant: ProductVariant;
 };
 
-// 📦 Responsive layout card giống hình
+// 📦 Thẻ hiển thị biến thể sản phẩm
 export function VariantItem({ variant }: VariantItemProps) {
   return (
     <Card className="w-full space-y-0.5">
       {/* Header */}
       <CardHeader className="flex flex-row items-center justify-between">
         <div className="flex flex-col space-y-2">
-          {/* Tiêu đề chính */}
+          {/* Tên biến thể */}
           <CardTitle className="flex items-center space-x-2">
             <span>{variant.variant_name}</span>
             <span className="text-muted-foreground">
@@ -27,22 +27,22 @@ export function VariantItem({ variant }: VariantItemProps) {
           </CardTitle>
 
           <div className="mt-1 flex gap-2">
-            {/* Badge status */}
+            {/* Trạng thái sản phẩm */}
             <Badge variant="secondary" className={productStatusColor[variant.product.status]}>
               {variant.product.status}
             </Badge>
-            {/* Stock status */}
+            {/* Tồn kho */}
             {variant.stock?.quantity === 0
-              ? <Badge variant="destructive">Out of stock</Badge>
+              ? <Badge variant="destructive">Hết hàng</Badge>
               : (
                   <Badge variant="destructive">
-                    {variant.stock?.quantity}
+                    {variant.stock?.quantity} sản phẩm
                   </Badge>
                 )}
           </div>
         </div>
 
-        {/* Nút actions */}
+        {/* Nút thao tác */}
         <div className="flex gap-2">
           <VariantActionButton item={variant} />
         </div>
@@ -50,7 +50,7 @@ export function VariantItem({ variant }: VariantItemProps) {
 
       {/* Nội dung */}
       <CardContent className="grid grid-cols-1 items-center gap-6 md:grid-cols-2">
-        {/* Bên trái: Image */}
+        {/* Bên trái: Hình ảnh */}
         <div className="flex justify-center md:justify-start">
           <Image
             className="size-32 shrink-0 rounded-sm object-cover"
@@ -61,18 +61,18 @@ export function VariantItem({ variant }: VariantItemProps) {
           />
         </div>
 
-        {/* Bên phải: 3 hàng thông tin */}
+        {/* Bên phải: Thông tin */}
         <div className="flex flex-col gap-3">
           <div className="flex justify-between">
-            <span className="text-sm text-muted-foreground">Cost price:</span>
+            <span className="text-sm text-muted-foreground">Giá vốn:</span>
             <span className="font-semibold">{formatCurrency(variant.cost_price ?? '0')}</span>
           </div>
           <div className="flex justify-between">
-            <span className="text-sm text-muted-foreground">Price:</span>
+            <span className="text-sm text-muted-foreground">Giá bán:</span>
             <span className="font-semibold">{formatCurrency(variant.price ?? '0')}</span>
           </div>
           <div className="flex justify-between">
-            <span className="text-sm text-muted-foreground">Discount:</span>
+            <span className="text-sm text-muted-foreground">Giảm giá:</span>
             <span className="font-semibold">{variant.discount} %</span>
           </div>
         </div>

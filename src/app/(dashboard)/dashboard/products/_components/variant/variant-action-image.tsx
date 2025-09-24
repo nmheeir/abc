@@ -35,7 +35,7 @@ export function VariantActionImage({
       });
       queryClient.invalidateQueries({ queryKey: ['product-variants/productId-with-cost-price'] });
       setLoading(false);
-      toast.success('Add image successfully');
+      toast.success('Thêm hình ảnh thành công');
       onOpenChange(false);
     } catch (err) {
       console.error(err);
@@ -60,7 +60,7 @@ export function VariantActionImage({
       <Drawer open={open} onOpenChange={onOpenChange}>
         <DrawerContent className="lg:min-w-3xl">
           <DrawerHeader>
-            <DrawerTitle>Update Image</DrawerTitle>
+            <DrawerTitle>Cập nhật hình ảnh</DrawerTitle>
           </DrawerHeader>
           {FormWithOverlay}
         </DrawerContent>
@@ -72,7 +72,7 @@ export function VariantActionImage({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-md lg:min-w-3xl">
         <DialogHeader>
-          <DialogTitle>Update Image</DialogTitle>
+          <DialogTitle>Cập nhật hình ảnh</DialogTitle>
         </DialogHeader>
         {FormWithOverlay}
       </DialogContent>

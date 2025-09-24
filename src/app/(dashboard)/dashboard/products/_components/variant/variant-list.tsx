@@ -1,6 +1,3 @@
-import { Filter, Search, SortAsc, SortDesc, X } from 'lucide-react';
-import React, { useMemo, useState } from 'react';
-import { toast } from 'sonner';
 import { useGetVariantsByProductId } from '@/api/product-variant/use-variant-by-productId';
 import { ErrorCard } from '@/components/error-card';
 import { Icons } from '@/components/icons';
@@ -9,14 +6,20 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Filter, Plus, Search, SortAsc, SortDesc, X } from 'lucide-react';
+import { useMemo, useState } from 'react';
+import { toast } from 'sonner';
 import { VariantItem } from './variant-item';
 import { VariantItemSkeleton } from './variant-item-skeleton';
+import { Product } from "@/api/schemas/product/product.schema";
+import Link from "next/link";
 
 type VariantListProps = {
   productId: string;
+  product: Product;
 };
 
-export function VariantList({ productId }: VariantListProps) {
+export function VariantList({ productId, product }: VariantListProps) {
   const { data, isLoading, error } = useGetVariantsByProductId({
     variables: { id: productId },
   });
@@ -145,23 +148,24 @@ export function VariantList({ productId }: VariantListProps) {
       <ErrorCard
         className="mx-auto p-4"
         icon={Icons.box}
-        title="No data"
-        description="Not data"
+        title="Không có dữ liệu"
+        description="Không tìm thấy dữ liệu"
       />
     );
   }
 
-  // No variants case
   if (variants.length === 0) {
     return (
       <ErrorCard
-        className="mx-auto p-4"
         icon={Icons.box}
-        title="No variants found"
-        description="This product doesn't have any variants yet."
+        title="Không tìm thấy biến thể"
+        description="Sản phẩm này hiện chưa có biến thể nào"
+        retryLink={`/dashboard/products/${productId}/create/variant`}
+        retryLinkText="Tạo biến thể mới"
       />
     );
   }
+
 
   return (
     <div className="space-y-4">
@@ -205,7 +209,7 @@ export function VariantList({ productId }: VariantListProps) {
                 </Badge>
               )}
             </Button>
-
+              <CreateVariantButton productId={productId}/>
             {hasActiveFilters && (
               <Button
                 variant="outline"
@@ -365,9 +369,19 @@ export function VariantList({ productId }: VariantListProps) {
                   Xóa tất cả bộ lọc
                 </Button>
               </div>
-
             )}
       </div>
     </div>
+  );
+}
+
+function CreateVariantButton({productId} : {productId: string}) {
+  return (
+    <Button asChild variant="default" className="gap-2">
+      <Link href={`/dashboard/products/${productId}/create/variant`}>
+        <Plus className="h-4 w-4" />
+        Tạo biến thể mới
+      </Link>
+    </Button>
   );
 }

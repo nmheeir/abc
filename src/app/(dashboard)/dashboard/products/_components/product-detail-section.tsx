@@ -26,7 +26,7 @@ export default function ProductDetailSection({ slug }: { slug: string }) {
   return (
     <div className="w-full">
       <ProductInfoCard product={product} />
-      <VariantList productId={product.id} />
+      <VariantList productId={product.id} product={product} />
     </div>
   );
 }
